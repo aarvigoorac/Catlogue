@@ -202,7 +202,7 @@
     .btn-icon:active { transform: scale(0.9); }
     .btn-icon svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.5; pointer-events: none; }
 
-    .btn-text-danger { background: var(--danger-bg); color: var(--danger); border: none; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; touch-action: manipulation; position: relative; z-index: 5; }
+    .btn-text-danger { background: var(--danger-bg); color: var(--danger); border: none; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; touch-action: manipulation; position: relative; z-index: 20; }
 
     /* Selected Items Cart List (0 Firebase Reads) */
     .cart-list-container { flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 140px; display: flex; flex-direction: column; gap: 14px; }
@@ -429,7 +429,7 @@
         <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
       </button>
       <div class="fs-title" id="selected-view-title">Selected Products (0)</div>
-      <button type="button" class="btn-text-danger" id="btn-clear-all-selected">Clear All</button>
+      <button type="button" class="btn-text-danger" id="btn-clear-all-selected" onpointerdown="window.handleClearAll && window.handleClearAll(event)" onclick="window.handleClearAll && window.handleClearAll(event)">Clear All</button>
     </div>
 
     <div class="cart-list-container" id="cart-list-container">
@@ -1728,10 +1728,20 @@
       openModal('modal-selected-view');
     });
 
-    document.getElementById('btn-clear-all-selected').addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+    // Bulletproof Clear All Engine (PointerDown + TouchStart + Capture Delegation + Coordinate Hit-Test + Immediate DOM Close)
+    let lastClearAllTs = 0;
+
+    function clearAllSelectedProducts(e) {
+      const now = Date.now();
+      if (now - lastClearAllTs < 400) return;
+      lastClearAllTs = now;
+
+      if (e) {
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
+      }
       if (navigator.vibrate) navigator.vibrate(15);
+
       STATE.selectedItems = [];
       STATE.selectionMode = false;
       try {
@@ -1742,12 +1752,56 @@
       saveStoredItems();
       renderSelectedCartView();
       syncVisibleCardsSelection();
-      if (STATE.modalStack.length > 0) {
-        closeTopModal();
+
+      // Immediate DOM close so it never stalls waiting on history.back()
+      const idx = STATE.modalStack.lastIndexOf('modal-selected-view');
+      if (idx > -1) {
+        STATE.modalStack.splice(idx, 1);
+        closeModalUI('modal-selected-view');
+        STATE.suppressPopstate = true;
+        history.back();
+        setTimeout(() => { STATE.suppressPopstate = false; }, 300);
       } else {
         closeModalUI('modal-selected-view');
       }
-    });
+    }
+
+    window.handleClearAll = clearAllSelectedProducts;
+
+    const btnClearAllEl = document.getElementById('btn-clear-all-selected');
+    btnClearAllEl.addEventListener('pointerdown', clearAllSelectedProducts);
+    btnClearAllEl.addEventListener('touchstart', clearAllSelectedProducts, { passive: false });
+    btnClearAllEl.addEventListener('click', clearAllSelectedProducts);
+
+    // Document Capture-Phase Delegation + Bounding-Box Coordinate Hit-Test Fallback
+    function handleClearAllCapture(e) {
+      const modalEl = document.getElementById('modal-selected-view');
+      if (!modalEl || !modalEl.classList.contains('active')) return;
+
+      if (e.target && e.target.closest && e.target.closest('#btn-clear-all-selected')) {
+        clearAllSelectedProducts(e);
+        return;
+      }
+
+      const pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
+      if (typeof pt.clientX !== 'number' || typeof pt.clientY !== 'number') return;
+
+      const rect = btnClearAllEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const pad = 12;
+      if (
+        pt.clientX >= rect.left - pad &&
+        pt.clientX <= rect.right + pad &&
+        pt.clientY >= rect.top - pad &&
+        pt.clientY <= rect.bottom + pad
+      ) {
+        clearAllSelectedProducts(e);
+      }
+    }
+
+    document.addEventListener('pointerdown', handleClearAllCapture, { capture: true });
+    document.addEventListener('touchstart', handleClearAllCapture, { capture: true, passive: false });
 
     // --- 6. Template Selection & Live Preview (6 Distinct Layouts, Strictly No Prices, With Product Code) ---
     function renderLiveTemplatePreview() {
