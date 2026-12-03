@@ -211,7 +211,7 @@
     .cart-img-box { width: 88px; height: 88px; border-radius: 12px; overflow: hidden; position: relative; background: var(--bg-color); border: 1px solid var(--border); }
     .cart-img { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; background: var(--bg-color); border: 1px solid var(--border); display: block; }
     .cart-img-box .cart-img { width: 100%; height: 100%; border: none; border-radius: 0; background: transparent; }
-    .cart-zoom-badge { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 3px 5px; font-size: 9px; font-weight: 700; pointer-events: none; z-index: 2; }
+    .cart-zoom-Badge { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 3px 5px; font-size: 9px; font-weight: 700; pointer-events: none; z-index: 2; }
     
     .cart-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
     .cart-item-brand { font-size: 10px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -425,11 +425,11 @@
   <!-- 1. Selected Products View Modal (0 Firebase Reads - 100% LocalStorage) -->
   <div class="fs-modal" id="modal-selected-view">
     <div class="fs-header">
-      <button class="btn-icon btn-close-modal">
+      <button type="button" class="btn-icon btn-close-modal">
         <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
       </button>
       <div class="fs-title" id="selected-view-title">Selected Products (0)</div>
-      <button class="btn-text-danger" id="btn-clear-all-selected">Clear All</button>
+      <button type="button" class="btn-text-danger" id="btn-clear-all-selected">Clear All</button>
     </div>
 
     <div class="cart-list-container" id="cart-list-container">
@@ -441,7 +441,7 @@
         <div class="approx-label">Total Approx Amount</div>
         <div class="approx-value" id="cart-total-amount">₹0</div>
       </div>
-      <button class="btn-select-template" id="btn-open-template-modal">
+      <button type="button" class="btn-select-template" id="btn-open-template-modal">
         <span>Select Template</span>
         <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
       </button>
@@ -451,7 +451,7 @@
   <!-- 2. Template Selection & Live Preview Modal (6 Distinct Templates, No Prices) -->
   <div class="fs-modal" id="modal-template-select">
     <div class="fs-header">
-      <button class="btn-icon btn-close-modal">
+      <button type="button" class="btn-icon btn-close-modal">
         <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
       </button>
       <div class="fs-title">Choose PDF Template (6 Styles)</div>
@@ -529,7 +529,7 @@
         <div class="approx-label" id="pdf-est-pages-label">15 Pages Max / PDF</div>
         <div class="approx-value" id="pdf-est-pages-val" style="font-size: 18px;">1 Page (1 PDF)</div>
       </div>
-      <button class="btn-select-template" id="btn-download-pdf">
+      <button type="button" class="btn-select-template" id="btn-download-pdf">
         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
         <span>Download PDF</span>
       </button>
@@ -539,7 +539,7 @@
   <!-- 3. Product Detail View (When tapping a product while not in selection mode) -->
   <div class="fs-modal" id="modal-product-detail">
     <div class="fs-header-transparent">
-      <button class="btn-icon btn-close-modal"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg></button>
+      <button type="button" class="btn-icon btn-close-modal"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg></button>
     </div>
     <div class="detail-scroll-content">
       <div class="detail-img-wrap" id="pd-img-wrap">
@@ -563,7 +563,7 @@
   <!-- 4. Full Screen Image Zoom Viewer (Native Pinch-to-Zoom, Pan & Double-Tap Engine) -->
   <div class="zoom-viewer" id="viewer-zoom">
     <div class="zoom-header">
-      <button class="btn-icon btn-close-modal" style="background:rgba(255,255,255,0.2); color:#fff; border:none;">
+      <button type="button" class="btn-icon btn-close-modal" style="background:rgba(255,255,255,0.2); color:#fff; border:none;">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
       <div class="zoom-header-right">
@@ -596,7 +596,7 @@
     <div class="dialog-title">Database Setup Required</div>
     <div class="dialog-desc">To make products load fast, Firebase requires a database index. Tap below to auto-generate it.</div>
     <div class="dialog-actions">
-      <button class="btn-master btn-close-modal" style="background:var(--skeleton-base); color:var(--text-main);">Close</button>
+      <button type="button" class="btn-master btn-close-modal" style="background:var(--skeleton-base); color:var(--text-main);">Close</button>
       <a id="index-link" target="_blank" class="btn-master btn-primary" style="text-decoration:none;">Create Index Now</a>
     </div>
   </div>
@@ -693,31 +693,41 @@
       selectedItems: loadStoredItems(),
       isLoadingCat: false,
       isLoadingProd: false,
+      isGeneratingPdf: false,
       catFetchToken: 0,
-      prodFetchToken: 0,
-      ignoringPopStateCount: 0
+      prodFetchToken: 0
     };
 
     if (STATE.selectedItems.length > 0) {
       STATE.selectionMode = true;
     }
 
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function loadStoredItems() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        const list = Array.isArray(parsed) ? parsed : [];
-        STATE.selectionMode = list.length > 0;
-        return list;
+        return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
-        STATE.selectionMode = false;
         return [];
       }
     }
 
     function saveStoredItems() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE.selectedItems));
+        if (STATE.selectedItems.length === 0) {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE.selectedItems));
+        }
       } catch (e) {
         console.error('LocalStorage write error:', e);
       }
@@ -859,6 +869,7 @@
       if (navigator.vibrate) navigator.vibrate(10);
       const el = document.getElementById(modalId);
       if (!el) return;
+      if (STATE.modalStack.includes(modalId)) return;
 
       if (el.classList.contains('dialog-box')) ui.dialogOverlay.classList.add('active');
       el.classList.add('active');
@@ -875,26 +886,19 @@
       if (!hasDialogs) ui.dialogOverlay.classList.remove('active');
     }
 
-    function dismissModalProgrammatically(modalId) {
-      const idx = STATE.modalStack.lastIndexOf(modalId);
-      closeModalUI(modalId);
-      if (idx > -1) {
-        const stepsBack = STATE.modalStack.length - idx;
-        STATE.modalStack.splice(idx);
-        const hasDialogs = STATE.modalStack.some(id => document.getElementById(id)?.classList.contains('dialog-box'));
-        if (!hasDialogs) ui.dialogOverlay.classList.remove('active');
-        if (stepsBack > 0 && history.state && history.state.modal) {
-          STATE.ignoringPopStateCount += stepsBack;
-          history.go(-stepsBack);
+    function closeTopModal() {
+      if (STATE.modalStack.length === 0) return;
+      const topBefore = STATE.modalStack[STATE.modalStack.length - 1];
+      history.back();
+      setTimeout(() => {
+        if (STATE.modalStack.length > 0 && STATE.modalStack[STATE.modalStack.length - 1] === topBefore) {
+          const popped = STATE.modalStack.pop();
+          closeModalUI(popped);
         }
-      }
+      }, 150);
     }
 
     window.addEventListener('popstate', () => {
-      if (STATE.ignoringPopStateCount > 0) {
-        STATE.ignoringPopStateCount--;
-        return;
-      }
       if (STATE.modalStack.length > 0) {
         const top = STATE.modalStack.pop();
         closeModalUI(top);
@@ -906,12 +910,12 @@
     document.querySelectorAll('.btn-close-modal').forEach(btn => {
       btn.addEventListener('click', () => {
         if (navigator.vibrate) navigator.vibrate(10);
-        if (STATE.modalStack.length > 0) history.back();
+        if (STATE.modalStack.length > 0) closeTopModal();
       });
     });
 
     ui.dialogOverlay.addEventListener('click', () => {
-      if (STATE.modalStack.length > 0) history.back();
+      if (STATE.modalStack.length > 0) closeTopModal();
     });
 
     // --- 1B. Native Pinch-to-Zoom, Pan & Double-Tap Engine ---
@@ -1251,10 +1255,7 @@
     }
 
     // --- 3. Dual-State Browsing (Categories vs Products) ---
-    let searchDebounce;
-
     function switchView(targetView, catId = null, catName = null) {
-      clearTimeout(searchDebounce);
       STATE.view = targetView;
       STATE.searchQuery = '';
       ui.searchInput.value = '';
@@ -1350,13 +1351,13 @@
           card.setAttribute('data-cat-id', cat.id);
           card.innerHTML = `
             <div class="cat-img-wrap ${resolvedCatThumb ? 'img-shimmer-host' : ''}">
-              ${resolvedCatThumb ? `<img src="${resolvedCatThumb}" class="cat-img lazy-fade-img" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${cat.name}">` : `<div class="cat-img" style="display:flex;align-items:center;justify-content:center;background:var(--skeleton-base);color:var(--text-sub);font-size:14px;font-weight:700;">No Image</div>`}
+              ${resolvedCatThumb ? `<img src="${escapeHtml(resolvedCatThumb)}" class="cat-img lazy-fade-img" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${escapeHtml(cat.name)}">` : `<div class="cat-img" style="display:flex;align-items:center;justify-content:center;background:var(--skeleton-base);color:var(--text-sub);font-size:14px;font-weight:700;">No Image</div>`}
               ${resolvedCatImg ? `<button type="button" class="btn-zoom-item" title="Zoom Cover"><svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg></button>` : ''}
               <span class="cat-selected-badge ${selectedInCat > 0 ? 'show' : ''}">${selectedInCat} selected</span>
             </div>
             <div class="cat-details">
-              <div class="cat-name">${cat.name}</div>
-              ${cat.description ? `<div class="cat-meta">${cat.description}</div>` : ''}
+              <div class="cat-name">${escapeHtml(cat.name)}</div>
+              ${cat.description ? `<div class="cat-meta">${escapeHtml(cat.description)}</div>` : ''}
             </div>
           `;
 
@@ -1398,10 +1399,15 @@
       STATE.isLoadingProd = true;
 
       if (isNew) {
-        STATE.lastProdDoc = null;
-        STATE.hasMoreProd = true;
         ui.feed.className = STATE.selectionMode ? 'feed-container selection-mode' : 'feed-container';
         ui.feed.innerHTML = Array(4).fill(SKELETONS.product).join('');
+        STATE.lastProdDoc = null;
+        STATE.hasMoreProd = true;
+      }
+
+      if (!STATE.hasMoreProd) {
+        STATE.isLoadingProd = false;
+        return;
       }
 
       try {
@@ -1460,15 +1466,15 @@
               </div>
             </div>
             <div class="prod-img-wrap">
-              ${resolvedProdThumb ? `<div class="prod-img-box img-shimmer-host"><img class="prod-img lazy-fade-img" src="${resolvedProdThumb}" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${prod.name}"></div><span class="prod-img-zoom-hint">Zoom</span>` : `<div class="prod-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-sub);font-size:12px;font-weight:700;">No Img</div>`}
-              ${prod.brand ? `<div class="prod-brand">${prod.brand}</div>` : ''}
+              ${resolvedProdThumb ? `<div class="prod-img-box img-shimmer-host"><img class="prod-img lazy-fade-img" src="${escapeHtml(resolvedProdThumb)}" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${escapeHtml(prod.name)}"></div><span class="prod-img-zoom-hint">Zoom</span>` : `<div class="prod-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-sub);font-size:12px;font-weight:700;">No Img</div>`}
+              ${prod.brand ? `<div class="prod-brand">${escapeHtml(prod.brand)}</div>` : ''}
             </div>
             <div class="prod-info">
-              <div class="prod-name">${prod.name}</div>
-              ${prod.description ? `<div class="prod-desc-preview">${prod.description}</div>` : ''}
+              <div class="prod-name">${escapeHtml(prod.name)}</div>
+              ${prod.description ? `<div class="prod-desc-preview">${escapeHtml(prod.description)}</div>` : ''}
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:auto;">
                 <div class="prod-price">${priceDisplay}</div>
-                ${prod.code ? `<div class="prod-code">${prod.code}</div>` : ''}
+                ${prod.code ? `<div class="prod-code">${escapeHtml(prod.code)}</div>` : ''}
               </div>
             </div>
           `;
@@ -1554,7 +1560,7 @@
         });
 
         if (isNew && matchedCount === 0) {
-          ui.feed.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-sub);">No products match "${STATE.searchQuery}".</div>`;
+          ui.feed.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-sub);">No products match "${escapeHtml(STATE.searchQuery)}".</div>`;
         }
 
         syncVisibleCardsSelection();
@@ -1574,6 +1580,7 @@
       }
     });
 
+    let searchDebounce;
     ui.searchInput.addEventListener('input', (e) => {
       clearTimeout(searchDebounce);
       STATE.searchQuery = e.target.value.trim().toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1653,20 +1660,20 @@
         card.className = 'cart-item-card';
         card.innerHTML = `
           <div class="cart-img-wrap">
-            ${thumbSrc ? `<div class="cart-img-box img-shimmer-host"><img class="cart-img lazy-fade-img" src="${thumbSrc}" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${item.name}"></div>` : `<div class="cart-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text-sub);">No Img</div>`}
-            ${fullSrc ? `<span class="cart-zoom-badge">Zoom</span>` : ''}
+            ${thumbSrc ? `<div class="cart-img-box img-shimmer-host"><img class="cart-img lazy-fade-img" src="${escapeHtml(thumbSrc)}" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${escapeHtml(item.name)}"></div>` : `<div class="cart-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text-sub);">No Img</div>`}
+            ${fullSrc ? `<span class="cart-zoom-Badge">Zoom</span>` : ''}
           </div>
           <div class="cart-item-info">
-            ${item.brand ? `<div class="cart-item-brand">${item.brand}</div>` : ''}
-            <div class="cart-item-name">${item.name}</div>
-            ${item.description ? `<div class="cart-item-desc">${item.description}</div>` : ''}
-            ${item.code ? `<div class="cart-item-code">${item.code}</div>` : ''}
+            ${item.brand ? `<div class="cart-item-brand">${escapeHtml(item.brand)}</div>` : ''}
+            <div class="cart-item-name">${escapeHtml(item.name)}</div>
+            ${item.description ? `<div class="cart-item-desc">${escapeHtml(item.description)}</div>` : ''}
+            ${item.code ? `<div class="cart-item-code">${escapeHtml(item.code)}</div>` : ''}
             <div class="cart-item-bottom">
               <div class="cart-item-price">${priceFormatted}</div>
               <div class="qty-stepper">
-                <button class="qty-btn btn-qty-minus" data-idx="${index}">−</button>
+                <button type="button" class="qty-btn btn-qty-minus" data-idx="${index}">−</button>
                 <div class="qty-val">${qty}</div>
-                <button class="qty-btn btn-qty-plus" data-idx="${index}">+</button>
+                <button type="button" class="qty-btn btn-qty-plus" data-idx="${index}">+</button>
               </div>
             </div>
           </div>
@@ -1685,8 +1692,9 @@
         // Qty Minus
         card.querySelector('.btn-qty-minus').addEventListener('click', () => {
           if (navigator.vibrate) navigator.vibrate(10);
-          if (STATE.selectedItems[index].qty > 1) {
-            STATE.selectedItems[index].qty -= 1;
+          const curQty = Number(STATE.selectedItems[index].qty) || 1;
+          if (curQty > 1) {
+            STATE.selectedItems[index].qty = curQty - 1;
           } else {
             STATE.selectedItems.splice(index, 1);
             if (STATE.selectedItems.length === 0) STATE.selectionMode = false;
@@ -1715,16 +1723,25 @@
       openModal('modal-selected-view');
     });
 
-    document.getElementById('btn-clear-all-selected').addEventListener('click', () => {
-      if (STATE.selectedItems.length === 0 && !document.getElementById('modal-selected-view').classList.contains('active')) return;
+    document.getElementById('btn-clear-all-selected').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       if (navigator.vibrate) navigator.vibrate(15);
       STATE.selectedItems = [];
       STATE.selectionMode = false;
-      localStorage.removeItem(STORAGE_KEY);
-      updateSelectionUI();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        console.error('LocalStorage clear error:', err);
+      }
+      saveStoredItems();
       renderSelectedCartView();
       syncVisibleCardsSelection();
-      dismissModalProgrammatically('modal-selected-view');
+      if (STATE.modalStack.length > 0) {
+        closeTopModal();
+      } else {
+        closeModalUI('modal-selected-view');
+      }
     });
 
     // --- 6. Template Selection & Live Preview (6 Distinct Layouts, Strictly No Prices, With Product Code) ---
@@ -1761,77 +1778,77 @@
         if (tpl.layout === 'big-grid') {
           el.className = 'preview-big-card';
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-big-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-big-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-big-img" src="${escapeHtml(previewSrc)}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-big-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
             <div class="preview-big-body">
-              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${item.brand}</div>` : ''}
-              <div class="preview-prod-name">${item.name}</div>
-              ${item.code ? `<div class="preview-prod-code">CODE: ${item.code}</div>` : ''}
-              ${item.description ? `<div class="preview-prod-desc">${item.description}</div>` : ''}
+              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${escapeHtml(item.brand)}</div>` : ''}
+              <div class="preview-prod-name">${escapeHtml(item.name)}</div>
+              ${item.code ? `<div class="preview-prod-code">CODE: ${escapeHtml(item.code)}</div>` : ''}
+              ${item.description ? `<div class="preview-prod-desc">${escapeHtml(item.description)}</div>` : ''}
             </div>
-            <div class="preview-big-qty" style="background:${tpl.accent};">NEEDED QTY: ${item.qty || 1}</div>
+            <div class="preview-big-qty" style="background:${tpl.accent};">NEEDED QTY: ${Number(item.qty) || 1}</div>
           `;
         } else if (tpl.layout === 'single-col-grid') {
           el.className = 'preview-big-card';
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-single-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-single-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-single-img" src="${escapeHtml(previewSrc)}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-single-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
             <div class="preview-big-body" style="padding:14px; gap:6px;">
-              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent}; font-size:12px;">${item.brand}</div>` : ''}
-              <div class="preview-prod-name" style="font-size:17px;">${item.name}</div>
-              ${item.code ? `<div class="preview-prod-code" style="font-size:11px;">CODE: ${item.code}</div>` : ''}
-              ${item.description ? `<div class="preview-prod-desc" style="font-size:13px;">${item.description}</div>` : ''}
+              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent}; font-size:12px;">${escapeHtml(item.brand)}</div>` : ''}
+              <div class="preview-prod-name" style="font-size:17px;">${escapeHtml(item.name)}</div>
+              ${item.code ? `<div class="preview-prod-code" style="font-size:11px;">CODE: ${escapeHtml(item.code)}</div>` : ''}
+              ${item.description ? `<div class="preview-prod-desc" style="font-size:13px;">${escapeHtml(item.description)}</div>` : ''}
             </div>
-            <div class="preview-big-qty" style="background:${tpl.accent}; padding:11px; font-size:14px;">NEEDED QTY: ${item.qty || 1}</div>
+            <div class="preview-big-qty" style="background:${tpl.accent}; padding:11px; font-size:14px;">NEEDED QTY: ${Number(item.qty) || 1}</div>
           `;
         } else if (tpl.layout === 'dual-column') {
           el.className = 'preview-compact-card';
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-compact-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-compact-img" style="display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#6b7280;">IMG</div>`}
+            ${previewSrc ? `<img class="preview-compact-img" src="${escapeHtml(previewSrc)}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-compact-img" style="display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#6b7280;">IMG</div>`}
             <div class="preview-info">
-              <div class="preview-prod-name" style="font-size:12px;">${item.name}</div>
-              ${item.brand ? `<div class="preview-prod-brand" style="font-size:9px; color:${tpl.accent};">${item.brand}</div>` : ''}
-              ${item.code ? `<div class="preview-prod-code" style="font-size:9px; padding:1px 5px;">${item.code}</div>` : ''}
+              <div class="preview-prod-name" style="font-size:12px;">${escapeHtml(item.name)}</div>
+              ${item.brand ? `<div class="preview-prod-brand" style="font-size:9px; color:${tpl.accent};">${escapeHtml(item.brand)}</div>` : ''}
+              ${item.code ? `<div class="preview-prod-code" style="font-size:9px; padding:1px 5px;">${escapeHtml(item.code)}</div>` : ''}
             </div>
-            <div style="background:${tpl.headerBg}; color:#fff; font-weight:900; font-size:12px; padding:4px 8px; border-radius:6px;">x${item.qty || 1}</div>
+            <div style="background:${tpl.headerBg}; color:#fff; font-weight:900; font-size:12px; padding:4px 8px; border-radius:6px;">x${Number(item.qty) || 1}</div>
           `;
         } else if (tpl.layout === 'jumbo-hero') {
           el.className = 'preview-jumbo-card';
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-jumbo-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-jumbo-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#92400e;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-jumbo-img" src="${escapeHtml(previewSrc)}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-jumbo-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#92400e;">NO IMG</div>`}
             <div class="preview-info">
-              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent}; font-size:12px;">${item.brand}</div>` : ''}
-              <div class="preview-prod-name" style="font-size:16px;">${item.name}</div>
-              ${item.code ? `<div class="preview-prod-code">CODE: ${item.code}</div>` : ''}
-              ${item.description ? `<div class="preview-prod-desc" style="font-size:13px;">${item.description}</div>` : ''}
-              <div style="margin-top:6px; display:inline-block; background:${tpl.headerBg}; color:#fff; font-weight:900; font-size:12px; padding:5px 10px; border-radius:8px; width:max-content;">NEEDED QTY: ${item.qty || 1}</div>
+              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent}; font-size:12px;">${escapeHtml(item.brand)}</div>` : ''}
+              <div class="preview-prod-name" style="font-size:16px;">${escapeHtml(item.name)}</div>
+              ${item.code ? `<div class="preview-prod-code">CODE: ${escapeHtml(item.code)}</div>` : ''}
+              ${item.description ? `<div class="preview-prod-desc" style="font-size:13px;">${escapeHtml(item.description)}</div>` : ''}
+              <div style="margin-top:6px; display:inline-block; background:${tpl.headerBg}; color:#fff; font-weight:900; font-size:12px; padding:5px 10px; border-radius:8px; width:max-content;">NEEDED QTY: ${Number(item.qty) || 1}</div>
             </div>
           `;
         } else if (tpl.layout === 'table-ledger') {
           el.className = 'preview-table-row';
           el.innerHTML = `
             <div style="font-weight:900; font-size:12px; color:#111827;">#${String(idx + 1).padStart(2, '0')}</div>
-            ${previewSrc ? `<img class="preview-img" style="width:46px;height:46px;" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-img" style="width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;">IMG</div>`}
+            ${previewSrc ? `<img class="preview-img" style="width:46px;height:46px;" src="${escapeHtml(previewSrc)}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-img" style="width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;">IMG</div>`}
             <div class="preview-info">
-              <div class="preview-prod-name" style="font-size:13px;">${item.name}</div>
-              ${item.code ? `<div class="preview-prod-code" style="font-size:9px; padding:1px 5px;">CODE: ${item.code}</div>` : ''}
-              <div class="preview-prod-desc" style="font-size:11px;">${item.brand ? `[${item.brand}] ` : ''}${item.description || ''}</div>
+              <div class="preview-prod-name" style="font-size:13px;">${escapeHtml(item.name)}</div>
+              ${item.code ? `<div class="preview-prod-code" style="font-size:9px; padding:1px 5px;">CODE: ${escapeHtml(item.code)}</div>` : ''}
+              <div class="preview-prod-desc" style="font-size:11px;">${item.brand ? `[${escapeHtml(item.brand)}] ` : ''}${escapeHtml(item.description || '')}</div>
             </div>
-            <div style="background:#111827; color:#fff; font-weight:900; font-size:13px; padding:6px 0; border-radius:6px; text-align:center;">${item.qty || 1}</div>
+            <div style="background:#111827; color:#fff; font-weight:900; font-size:13px; padding:6px 0; border-radius:6px; text-align:center;">${Number(item.qty) || 1}</div>
           `;
         } else {
           // Default Layout 1: Royal Executive (Left List)
           el.className = 'preview-row';
           if (idx % 2 === 1) el.style.background = tpl.rowBgEven;
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-img" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-img" src="${escapeHtml(previewSrc)}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-img" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#6b7280;">NO IMG</div>`}
             <div class="preview-info">
-              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${item.brand}</div>` : ''}
-              <div class="preview-prod-name">${item.name}</div>
-              ${item.code ? `<div class="preview-prod-code">CODE: ${item.code}</div>` : ''}
-              ${item.description ? `<div class="preview-prod-desc">${item.description}</div>` : ''}
+              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${escapeHtml(item.brand)}</div>` : ''}
+              <div class="preview-prod-name">${escapeHtml(item.name)}</div>
+              ${item.code ? `<div class="preview-prod-code">CODE: ${escapeHtml(item.code)}</div>` : ''}
+              ${item.description ? `<div class="preview-prod-desc">${escapeHtml(item.description)}</div>` : ''}
             </div>
             <div class="preview-qty-box" style="background:${tpl.badgeBg}; border-color:${tpl.borderColor};">
               <span class="preview-qty-label" style="color:${tpl.badgeText};">QTY</span>
-              <span class="preview-qty-num" style="color:${tpl.badgeText};">${item.qty || 1}</span>
+              <span class="preview-qty-num" style="color:${tpl.badgeText};">${Number(item.qty) || 1}</span>
             </div>
           `;
         }
@@ -2382,28 +2399,32 @@
     function clearSelectionAndCloseModalsAfterDownload() {
       STATE.selectedItems = [];
       STATE.selectionMode = false;
-      localStorage.removeItem(STORAGE_KEY);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
       updateSelectionUI();
       syncVisibleCardsSelection();
       renderSelectedCartView();
 
-      const modalSteps = STATE.modalStack.length;
+      // Close open template and cart modals cleanly and keep history stack synced
+      const openCount = STATE.modalStack.length;
       while (STATE.modalStack.length > 0) {
         const top = STATE.modalStack.pop();
         closeModalUI(top);
       }
-      if (modalSteps > 0 && history.state && history.state.modal) {
-        STATE.ignoringPopStateCount += modalSteps;
-        history.go(-modalSteps);
+      if (openCount > 0) {
+        history.go(-openCount);
       }
     }
 
     document.getElementById('btn-download-pdf').addEventListener('click', async () => {
+      if (STATE.isGeneratingPdf) return;
       if (STATE.selectedItems.length === 0) return;
       if (!window.jspdf || !window.jspdf.jsPDF) {
         return alert('PDF library is still loading. Please check your internet connection.');
       }
 
+      STATE.isGeneratingPdf = true;
       const { jsPDF } = window.jspdf;
       const tpl = TEMPLATES[STATE.selectedTemplate] || TEMPLATES.executive;
       const items = [...STATE.selectedItems];
@@ -2487,6 +2508,7 @@
         console.error('PDF generation failed:', err);
         alert('Error generating PDF. Please try again.');
       } finally {
+        STATE.isGeneratingPdf = false;
         workCanvas.width = 1;
         workCanvas.height = 1;
         PDF_IMG_CACHE.clear(); // Release cached image bitmaps to keep mobile RAM low
