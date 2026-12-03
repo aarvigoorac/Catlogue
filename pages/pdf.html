@@ -429,7 +429,7 @@
         <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
       </button>
       <div class="fs-title" id="selected-view-title">Selected Products (0)</div>
-      <button type="button" class="btn-text-danger" id="btn-clear-all-selected" onpointerdown="window.handleClearAll && window.handleClearAll(event)" onclick="window.handleClearAll && window.handleClearAll(event)">Clear All</button>
+      <button type="button" class="btn-text-danger" id="btn-clear-all-selected" onclick="window.handleClearAll && window.handleClearAll(event)">Clear All</button>
     </div>
 
     <div class="cart-list-container" id="cart-list-container">
@@ -1728,8 +1728,12 @@
       openModal('modal-selected-view');
     });
 
-    // Bulletproof Clear All Engine (PointerDown + TouchStart + Capture Delegation + Coordinate Hit-Test + Immediate DOM Close)
+    // Swipe-Safe Clear All Engine (PointerUp + TouchEnd + Click + Capture Delegation + Coordinate Hit-Test)
     let lastClearAllTs = 0;
+    let clearGestureActive = false;
+    let clearStartX = 0;
+    let clearStartY = 0;
+    let clearMoved = false;
 
     function clearAllSelectedProducts(e) {
       const now = Date.now();
@@ -1769,39 +1773,82 @@
     window.handleClearAll = clearAllSelectedProducts;
 
     const btnClearAllEl = document.getElementById('btn-clear-all-selected');
-    btnClearAllEl.addEventListener('pointerdown', clearAllSelectedProducts);
-    btnClearAllEl.addEventListener('touchstart', clearAllSelectedProducts, { passive: false });
-    btnClearAllEl.addEventListener('click', clearAllSelectedProducts);
 
-    // Document Capture-Phase Delegation + Bounding-Box Coordinate Hit-Test Fallback
-    function handleClearAllCapture(e) {
+    function isPointNearClearBtn(clientX, clientY) {
+      if (typeof clientX !== 'number' || typeof clientY !== 'number') return false;
+      const rect = btnClearAllEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      const pad = 12;
+      return (
+        clientX >= rect.left - pad &&
+        clientX <= rect.right + pad &&
+        clientY >= rect.top - pad &&
+        clientY <= rect.bottom + pad
+      );
+    }
+
+    function getEventPoint(e) {
+      if (e.changedTouches && e.changedTouches[0]) return e.changedTouches[0];
+      if (e.touches && e.touches[0]) return e.touches[0];
+      return e;
+    }
+
+    function handleClearGestureStart(e) {
+      const modalEl = document.getElementById('modal-selected-view');
+      if (!modalEl || !modalEl.classList.contains('active')) return;
+      const pt = getEventPoint(e);
+      const hitTarget = e.target && e.target.closest && e.target.closest('#btn-clear-all-selected');
+      if (hitTarget || isPointNearClearBtn(pt.clientX, pt.clientY)) {
+        clearGestureActive = true;
+        clearStartX = pt.clientX;
+        clearStartY = pt.clientY;
+        clearMoved = false;
+      }
+    }
+
+    function handleClearGestureMove(e) {
+      if (!clearGestureActive) return;
+      const pt = getEventPoint(e);
+      if (Math.hypot(pt.clientX - clearStartX, pt.clientY - clearStartY) > 10) {
+        clearMoved = true;
+      }
+    }
+
+    function handleClearGestureEnd(e) {
+      if (!clearGestureActive) return;
+      const wasMoved = clearMoved;
+      clearGestureActive = false;
+      clearMoved = false;
+      if (wasMoved) return;
+
       const modalEl = document.getElementById('modal-selected-view');
       if (!modalEl || !modalEl.classList.contains('active')) return;
 
-      if (e.target && e.target.closest && e.target.closest('#btn-clear-all-selected')) {
-        clearAllSelectedProducts(e);
-        return;
-      }
-
-      const pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
-      if (typeof pt.clientX !== 'number' || typeof pt.clientY !== 'number') return;
-
-      const rect = btnClearAllEl.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-
-      const pad = 12;
-      if (
-        pt.clientX >= rect.left - pad &&
-        pt.clientX <= rect.right + pad &&
-        pt.clientY >= rect.top - pad &&
-        pt.clientY <= rect.bottom + pad
-      ) {
+      const pt = getEventPoint(e);
+      const hitTarget = e.target && e.target.closest && e.target.closest('#btn-clear-all-selected');
+      if (hitTarget || isPointNearClearBtn(pt.clientX, pt.clientY)) {
         clearAllSelectedProducts(e);
       }
     }
 
-    document.addEventListener('pointerdown', handleClearAllCapture, { capture: true });
-    document.addEventListener('touchstart', handleClearAllCapture, { capture: true, passive: false });
+    function handleClearGestureCancel() {
+      clearGestureActive = false;
+      clearMoved = false;
+    }
+
+    btnClearAllEl.addEventListener('click', (e) => {
+      if (!clearMoved) clearAllSelectedProducts(e);
+    });
+
+    document.addEventListener('pointerdown', handleClearGestureStart, { capture: true });
+    document.addEventListener('pointermove', handleClearGestureMove, { capture: true });
+    document.addEventListener('pointerup', handleClearGestureEnd, { capture: true });
+    document.addEventListener('pointercancel', handleClearGestureCancel, { capture: true });
+
+    document.addEventListener('touchstart', handleClearGestureStart, { capture: true, passive: true });
+    document.addEventListener('touchmove', handleClearGestureMove, { capture: true, passive: true });
+    document.addEventListener('touchend', handleClearGestureEnd, { capture: true, passive: false });
+    document.addEventListener('touchcancel', handleClearGestureCancel, { capture: true });
 
     // --- 6. Template Selection & Live Preview (6 Distinct Layouts, Strictly No Prices, With Product Code) ---
     function renderLiveTemplatePreview() {
