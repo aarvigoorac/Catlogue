@@ -102,6 +102,17 @@
     .cat-selected-badge { position: absolute; top: 10px; right: 10px; z-index: 2; background: var(--primary); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 50px; box-shadow: 0 4px 10px rgba(40,116,240,0.4); display: none; }
     .cat-selected-badge.show { display: inline-block; }
 
+    /* Quick Zoom Button for Category Covers */
+    .btn-zoom-item { position: absolute; top: 10px; left: 10px; z-index: 3; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 50%; width: 32px; height: 32px; padding: 0; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.18); transition: transform 0.2s, opacity 0.2s; display: flex; align-items: center; justify-content: center; }
+    .btn-zoom-item:active { transform: scale(0.88); }
+    .btn-zoom-item svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2.5; pointer-events: none; }
+
+    /* Progressive Per-Image Shimmer & Smooth Decode Fade-In */
+    .img-shimmer-host { background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
+    .img-shimmer-host.img-loaded { background: var(--bg-color); animation: none; }
+    .lazy-fade-img { opacity: 0; transition: opacity 0.25s ease-out; will-change: opacity; }
+    .lazy-fade-img.is-ready { opacity: 1; }
+
     /* Product Cards with Long-Press Checkbox Support */
     .prod-card { background: var(--surface-color); border-radius: 18px; border: 1.5px solid var(--border); display: flex; align-items: stretch; gap: 12px; padding: 14px; cursor: pointer; transition: transform 0.15s, border-color 0.2s, background 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.02); width: 100%; min-width: 0; flex-shrink: 0; position: relative; }
     .prod-card:active { transform: scale(0.98); }
@@ -117,8 +128,10 @@
     .custom-checkbox svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 3; }
 
     .prod-img-wrap { width: 84px; display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; position: relative; cursor: zoom-in; }
+    .prod-img-box { width: 84px; height: 84px; border-radius: 12px; position: relative; overflow: hidden; background: var(--bg-color); border: 1px solid var(--border); flex-shrink: 0; }
     .prod-img { width: 84px; height: 84px; border-radius: 12px; background: var(--bg-color); object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; display: block; }
-    .prod-img-zoom-hint { position: absolute; top: 58px; right: 4px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 2px 5px; font-size: 9px; font-weight: 800; pointer-events: none; backdrop-filter: blur(2px); }
+    .prod-img-box .prod-img { width: 100%; height: 100%; border: none; border-radius: 0; }
+    .prod-img-zoom-hint { position: absolute; top: 58px; right: 4px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 2px 5px; font-size: 9px; font-weight: 800; pointer-events: none; backdrop-filter: blur(2px); z-index: 2; }
     .prod-brand { font-size: 10px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px; width: 100%; }
     
     .prod-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
@@ -133,7 +146,7 @@
       .cat-details { padding: 10px 12px; }
       .cat-name { font-size: 14px; }
       .prod-card { padding: 12px; gap: 10px; }
-      .prod-img-wrap, .prod-img { width: 72px; height: 72px; }
+      .prod-img-wrap, .prod-img, .prod-img-box { width: 72px; height: 72px; }
       .prod-img-zoom-hint { top: 48px; }
     }
 
@@ -195,8 +208,10 @@
     .cart-list-container { flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 140px; display: flex; flex-direction: column; gap: 14px; }
     .cart-item-card { background: var(--surface-color); border-radius: 18px; border: 1px solid var(--border); padding: 14px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 4px 12px rgba(0,0,0,0.02); flex-shrink: 0; }
     .cart-img-wrap { width: 88px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; cursor: zoom-in; position: relative; }
+    .cart-img-box { width: 88px; height: 88px; border-radius: 12px; overflow: hidden; position: relative; background: var(--bg-color); border: 1px solid var(--border); }
     .cart-img { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; background: var(--bg-color); border: 1px solid var(--border); display: block; }
-    .cart-zoom-Badge { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 3px 5px; font-size: 9px; font-weight: 700; pointer-events: none; }
+    .cart-img-box .cart-img { width: 100%; height: 100%; border: none; border-radius: 0; }
+    .cart-zoom-Badge { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 3px 5px; font-size: 9px; font-weight: 700; pointer-events: none; z-index: 2; }
     
     .cart-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
     .cart-item-brand { font-size: 10px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -244,6 +259,7 @@
     .preview-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
     .preview-prod-name { font-size: 14px; font-weight: 800; color: #111827; line-height: 1.25; word-break: break-word; }
     .preview-prod-brand { font-size: 11px; font-weight: 800; color: #4b5563; text-transform: uppercase; }
+    .preview-prod-code { display: inline-block; font-size: 10px; font-weight: 800; color: #374151; background: #f3f4f6; border: 1px solid #d1d5db; padding: 2px 7px; border-radius: 5px; width: max-content; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
     .preview-prod-desc { font-size: 12px; color: #6b7280; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
     .preview-qty-box { min-width: 60px; padding: 8px 10px; border-radius: 10px; background: #f3f4f6; border: 1.5px solid #d1d5db; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
     .preview-qty-label { font-size: 9px; font-weight: 800; color: #6b7280; text-transform: uppercase; }
@@ -253,12 +269,12 @@
     .preview-list-body.layout-big-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .preview-big-card { border: 1.5px solid #cbd5e1; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
     .preview-big-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f3f4f6; border-bottom: 1px solid #e5e7eb; cursor: zoom-in; }
-    .preview-big-body { padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .preview-big-body { padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
     .preview-big-qty { background: #4f46e5; color: #fff; font-weight: 900; font-size: 13px; padding: 8px; text-align: center; text-transform: uppercase; letter-spacing: 0.5px; }
 
-    /* Layout 3: Vertical Stack 4 */
-    .preview-list-body.layout-single-col { display: flex; flex-direction: column; gap: 12px; }
-    .preview-single-img { width: 100%; height: 120px; object-fit: contain; background: #f3f4f6; border-bottom: 1px solid #e5e7eb; padding: 8px; cursor: zoom-in; }
+    /* Layout 3: Half-Page Big 2 (Up & Down) */
+    .preview-list-body.layout-single-col { display: flex; flex-direction: column; gap: 16px; }
+    .preview-single-img { width: 100%; max-height: 300px; aspect-ratio: 1 / 1; object-fit: contain; background: #f8fafc; border-bottom: 1px solid #e5e7eb; padding: 10px; cursor: zoom-in; display: block; margin: 0 auto; }
 
     /* Layout 4: Wholesale Dual-Column */
     .preview-list-body.layout-dual-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -291,9 +307,22 @@
     /* Full Screen Image Zoom (Layer 6000) */
     .zoom-viewer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 6000; opacity: 0; pointer-events: none; transition: opacity 0.3s; display: flex; flex-direction: column; }
     .zoom-viewer.active { opacity: 1; pointer-events: auto; }
-    .zoom-header { position: absolute; top: 0; left: 0; width: 100%; padding: calc(16px + env(safe-area-inset-top)) 16px; display: flex; justify-content: flex-start; z-index: 10; background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent); }
-    .zoom-content { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; touch-action: pan-x pan-y pinch-zoom; }
-    .zoom-content img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .zoom-header { position: absolute; top: 0; left: 0; width: 100%; padding: calc(16px + env(safe-area-inset-top)) 16px; display: flex; justify-content: space-between; align-items: center; z-index: 10; background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent); pointer-events: none; }
+    .zoom-header > * { pointer-events: auto; }
+    .zoom-header-right { display: flex; align-items: center; gap: 10px; }
+    .zoom-level-pill { background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px; font-variant-numeric: tabular-nums; letter-spacing: 0.3px; opacity: 0; transform: translateY(-4px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; }
+    .zoom-level-pill.visible { opacity: 1; transform: translateY(0); }
+    .btn-zoom-reset { background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; opacity: 0; pointer-events: none; transform: scale(0.92); transition: opacity 0.2s ease, transform 0.2s ease; }
+    .btn-zoom-reset.visible { opacity: 1; pointer-events: auto; transform: scale(1); }
+    .btn-zoom-reset:active { transform: scale(0.92); }
+    .zoom-content { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; position: relative; user-select: none; -webkit-user-select: none; cursor: grab; }
+    .zoom-content:active { cursor: grabbing; }
+    .zoom-content img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; pointer-events: none; transition: opacity 0.2s ease; }
+    .zoom-spinner { position: absolute; width: 34px; height: 34px; border: 3px solid rgba(255,255,255,0.22); border-top-color: #fff; border-radius: 50%; animation: zoomSpin 0.75s linear infinite; display: none; pointer-events: none; z-index: 5; }
+    .zoom-spinner.active { display: block; }
+    @keyframes zoomSpin { to { transform: rotate(360deg); } }
+    .zoom-hint { position: absolute; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: rgba(255,255,255,0.9); font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; white-space: nowrap; z-index: 10; }
+    .zoom-hint.visible { opacity: 1; }
 
     /* PDF Chunked Download Status Overlay */
     .pdf-progress-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; z-index: 7000; }
@@ -449,10 +478,10 @@
 
         <div class="tpl-option-card" data-tpl="singlecolumn4">
           <div class="tpl-swatch" style="background: linear-gradient(135deg, #7f1d1d, #dc2626);">
-            <span>1-COLUMN</span><span>4 / PG</span>
+            <span>HALF-PAGE</span><span>2 / PG</span>
           </div>
-          <div class="tpl-name">3. Vertical Stack 4</div>
-          <div class="tpl-desc">Full-width cards with centered photo, details & bottom Qty bar</div>
+          <div class="tpl-name">3. Half-Page Big 2</div>
+          <div class="tpl-desc">2 huge half-page product photos stacked up & down with all details</div>
         </div>
 
         <div class="tpl-option-card" data-tpl="wholesale">
@@ -531,16 +560,22 @@
     </div>
   </div>
 
-  <!-- 4. Full Screen Image Zoom Viewer (Mobile Back Button Supported) -->
+  <!-- 4. Full Screen Image Zoom Viewer (Native Pinch-to-Zoom, Pan & Double-Tap Engine) -->
   <div class="zoom-viewer" id="viewer-zoom">
     <div class="zoom-header">
       <button class="btn-icon btn-close-modal" style="background:rgba(255,255,255,0.2); color:#fff; border:none;">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
+      <div class="zoom-header-right">
+        <span class="zoom-level-pill" id="zoom-level-badge">100%</span>
+        <button type="button" class="btn-zoom-reset" id="btn-zoom-reset">Reset</button>
+      </div>
     </div>
-    <div class="zoom-content">
-      <img id="zoom-img" src="">
+    <div class="zoom-content" id="zoom-viewport">
+      <div class="zoom-spinner" id="zoom-spinner"></div>
+      <img id="zoom-img" src="" alt="Full Screen Zoom">
     </div>
+    <div class="zoom-hint" id="zoom-hint">Pinch or double-tap to zoom</div>
   </div>
 
   <!-- 5. Chunked PDF Download Progress Overlay -->
@@ -600,9 +635,9 @@
         badgeText: '#ffffff'
       },
       singlecolumn4: {
-        name: 'Vertical Stack 4',
+        name: 'Half-Page Big 2',
         layout: 'single-col-grid',
-        itemsPerPage: 4,
+        itemsPerPage: 2,
         headerBg: '#7f1d1d',
         accent: '#dc2626',
         rowBgEven: '#fef2f2',
@@ -685,13 +720,54 @@
       updateSelectionUI();
     }
 
+    const PRELOADED_URLS = new Set();
+    const PDF_IMG_CACHE = new Map();
+
     const getProductImage = (item) => {
       if (!item) return '';
       if (item.imageUrl) return item.imageUrl;
+      if (item.images && item.images.full) return item.images.full;
       if (item.images && item.images.thumbnail) return item.images.thumbnail;
       if (item.image) return item.image;
       return '';
     };
+
+    // Lightweight thumbnail resolver for fast list/cart/preview rendering (falls back to full image for older items)
+    const getThumbnailImage = (item) => {
+      if (!item) return '';
+      if (item.thumbUrl) return item.thumbUrl;
+      if (item.images && item.images.thumbnail) return item.images.thumbnail;
+      return getProductImage(item);
+    };
+
+    // Background image preloader for instant detail -> full-screen zoom transitions
+    const preloadImageUrl = (url) => {
+      if (!url || PRELOADED_URLS.has(url)) return;
+      PRELOADED_URLS.add(url);
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = url;
+    };
+
+    // Attaches per-image shimmer fade-in so loaded images appear smoothly without flash
+    const bindProgressiveImage = (imgEl, hostEl) => {
+      if (!imgEl || !hostEl) return;
+      const markReady = () => {
+        imgEl.classList.add('is-ready');
+        hostEl.classList.add('img-loaded');
+      };
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        markReady();
+      } else {
+        imgEl.addEventListener('load', markReady, { once: true });
+        imgEl.addEventListener('error', () => {
+          imgEl.style.display = 'none';
+          hostEl.classList.add('img-loaded');
+        }, { once: true });
+      }
+    };
+
+    const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
 
     const ui = {
       title: document.getElementById('main-title'),
@@ -759,6 +835,7 @@
     function closeModalUI(modalId) {
       const el = document.getElementById(modalId);
       if (el) el.classList.remove('active');
+      if (modalId === 'viewer-zoom') resetZoomViewer(false);
 
       const hasDialogs = STATE.modalStack.some(id => document.getElementById(id)?.classList.contains('dialog-box'));
       if (!hasDialogs) ui.dialogOverlay.classList.remove('active');
@@ -784,11 +861,238 @@
       if (STATE.modalStack.length > 0) history.back();
     });
 
+    // --- 1B. Native Pinch-to-Zoom, Pan & Double-Tap Engine ---
+    const zoomViewport = document.getElementById('zoom-viewport');
+    const zoomImg = document.getElementById('zoom-img');
+    const zoomSpinner = document.getElementById('zoom-spinner');
+    const zoomLevelBadge = document.getElementById('zoom-level-badge');
+    const btnZoomReset = document.getElementById('btn-zoom-reset');
+    const zoomHint = document.getElementById('zoom-hint');
+
+    const ZOOM_MIN = 1;
+    const ZOOM_MAX = 5;
+    let zScale = 1, zTx = 0, zTy = 0;
+    let zIsPinching = false, zIsDragging = false;
+    let zStartPinchDist = 0, zStartPinchScale = 1;
+    let zPinchMidX = 0, zPinchMidY = 0;
+    let zDragStartX = 0, zDragStartY = 0, zDragOriginTx = 0, zDragOriginTy = 0;
+    let zLastTapTime = 0, zLastTapX = 0, zLastTapY = 0;
+    let zTouchMoved = false;
+    let zHintTimer = null;
+
+    function clampZoomTransform() {
+      if (zScale <= 1.005) {
+        zScale = 1;
+        zTx = 0;
+        zTy = 0;
+        return;
+      }
+      const vpRect = zoomViewport.getBoundingClientRect();
+      const baseW = zoomImg.offsetWidth || vpRect.width;
+      const baseH = zoomImg.offsetHeight || vpRect.height;
+      const maxTx = Math.max(0, ((baseW * zScale) - vpRect.width) / 2);
+      const maxTy = Math.max(0, ((baseH * zScale) - vpRect.height) / 2);
+      zTx = Math.max(-maxTx, Math.min(maxTx, zTx));
+      zTy = Math.max(-maxTy, Math.min(maxTy, zTy));
+    }
+
+    function applyZoomTransform(animate = false) {
+      clampZoomTransform();
+      zoomImg.style.transition = animate ? 'transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease' : 'opacity 0.2s ease';
+      zoomImg.style.transform = `translate3d(${zTx}px, ${zTy}px, 0) scale(${zScale})`;
+
+      const isZoomed = zScale > 1.04;
+      zoomLevelBadge.innerText = `${Math.round(zScale * 100)}%`;
+      zoomLevelBadge.classList.toggle('visible', isZoomed);
+      btnZoomReset.classList.toggle('visible', isZoomed);
+    }
+
+    function resetZoomViewer(animate = true) {
+      zScale = 1;
+      zTx = 0;
+      zTy = 0;
+      zIsPinching = false;
+      zIsDragging = false;
+      applyZoomTransform(animate);
+    }
+
+    function zoomViewerAroundPoint(newScale, clientX, clientY, animate = false) {
+      const clampedScale = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, newScale));
+      const vpRect = zoomViewport.getBoundingClientRect();
+      const fx = clientX - (vpRect.left + vpRect.width / 2);
+      const fy = clientY - (vpRect.top + vpRect.height / 2);
+      const ratio = clampedScale / zScale;
+      zTx = fx - (fx - zTx) * ratio;
+      zTy = fy - (fy - zTy) * ratio;
+      zScale = clampedScale;
+      applyZoomTransform(animate);
+    }
+
     function openZoomViewer(imgUrl) {
       if (!imgUrl) return;
-      document.getElementById('zoom-img').src = imgUrl;
+      resetZoomViewer(false);
+      zoomImg.style.opacity = '0';
+      zoomSpinner.classList.add('active');
+
+      zoomImg.onload = () => {
+        zoomSpinner.classList.remove('active');
+        zoomImg.style.opacity = '1';
+      };
+      zoomImg.onerror = () => {
+        zoomSpinner.classList.remove('active');
+        zoomImg.style.opacity = '1';
+      };
+
+      zoomImg.src = imgUrl;
+      if (zoomImg.complete && zoomImg.naturalWidth > 0) {
+        zoomSpinner.classList.remove('active');
+        zoomImg.style.opacity = '1';
+      }
+
       openModal('viewer-zoom');
+
+      clearTimeout(zHintTimer);
+      zoomHint.classList.add('visible');
+      zHintTimer = setTimeout(() => zoomHint.classList.remove('visible'), 1800);
     }
+
+    btnZoomReset.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (navigator.vibrate) navigator.vibrate(8);
+      resetZoomViewer(true);
+    });
+
+    // Touch Events: Two-Finger Pinch, Single-Finger Pan & Double-Tap Zoom
+    zoomViewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        zIsDragging = false;
+        zIsPinching = true;
+        zTouchMoved = true;
+        zStartPinchDist = getTouchDist(e.touches[0], e.touches[1]);
+        zStartPinchScale = zScale;
+        zPinchMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        zPinchMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        return;
+      }
+      if (e.touches.length === 1) {
+        zIsPinching = false;
+        zIsDragging = true;
+        zTouchMoved = false;
+        zDragStartX = e.touches[0].clientX;
+        zDragStartY = e.touches[0].clientY;
+        zDragOriginTx = zTx;
+        zDragOriginTy = zTy;
+      }
+    }, { passive: false });
+
+    zoomViewport.addEventListener('touchmove', (e) => {
+      if (zIsPinching && e.touches.length === 2) {
+        e.preventDefault();
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        if (zStartPinchDist > 0) {
+          const curMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          const curMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+          zTx += (curMidX - zPinchMidX);
+          zTy += (curMidY - zPinchMidY);
+          zPinchMidX = curMidX;
+          zPinchMidY = curMidY;
+          zoomViewerAroundPoint(zStartPinchScale * (dist / zStartPinchDist), curMidX, curMidY, false);
+        }
+        return;
+      }
+
+      if (zIsDragging && e.touches.length === 1) {
+        const dx = e.touches[0].clientX - zDragStartX;
+        const dy = e.touches[0].clientY - zDragStartY;
+        if (Math.hypot(dx, dy) > 5) zTouchMoved = true;
+        if (zScale > 1.01) {
+          e.preventDefault();
+          zTx = zDragOriginTx + dx;
+          zTy = zDragOriginTy + dy;
+          applyZoomTransform(false);
+        }
+      }
+    }, { passive: false });
+
+    zoomViewport.addEventListener('touchend', (e) => {
+      if (e.touches.length === 1) {
+        zIsPinching = false;
+        zIsDragging = true;
+        zDragStartX = e.touches[0].clientX;
+        zDragStartY = e.touches[0].clientY;
+        zDragOriginTx = zTx;
+        zDragOriginTy = zTy;
+        return;
+      }
+
+      if (e.touches.length === 0) {
+        const wasSingleTap = !zIsPinching && !zTouchMoved && e.changedTouches.length === 1;
+        zIsPinching = false;
+        zIsDragging = false;
+
+        if (wasSingleTap) {
+          const touch = e.changedTouches[0];
+          const now = Date.now();
+          const distFromLast = Math.hypot(touch.clientX - zLastTapX, touch.clientY - zLastTapY);
+          if (now - zLastTapTime < 300 && distFromLast < 40) {
+            e.preventDefault();
+            if (navigator.vibrate) navigator.vibrate(10);
+            if (zScale > 1.15) {
+              resetZoomViewer(true);
+            } else {
+              zoomViewerAroundPoint(2.5, touch.clientX, touch.clientY, true);
+            }
+            zLastTapTime = 0;
+          } else {
+            zLastTapTime = now;
+            zLastTapX = touch.clientX;
+            zLastTapY = touch.clientY;
+          }
+        } else if (zScale < 1.03) {
+          resetZoomViewer(true);
+        }
+      }
+    }, { passive: false });
+
+    // Desktop Mouse-Wheel, Double-Click & Drag Pan Support
+    zoomViewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.18 : 0.85;
+      zoomViewerAroundPoint(zScale * factor, e.clientX, e.clientY, false);
+    }, { passive: false });
+
+    zoomViewport.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      if (zScale > 1.15) {
+        resetZoomViewer(true);
+      } else {
+        zoomViewerAroundPoint(2.5, e.clientX, e.clientY, true);
+      }
+    });
+
+    zoomViewport.addEventListener('mousedown', (e) => {
+      if (zScale <= 1.01) return;
+      e.preventDefault();
+      zIsDragging = true;
+      zDragStartX = e.clientX;
+      zDragStartY = e.clientY;
+      zDragOriginTx = zTx;
+      zDragOriginTy = zTy;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!zIsDragging || !document.getElementById('viewer-zoom').classList.contains('active')) return;
+      zTx = zDragOriginTx + (e.clientX - zDragStartX);
+      zTy = zDragOriginTy + (e.clientY - zDragStartY);
+      applyZoomTransform(false);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (zIsDragging && document.getElementById('viewer-zoom').classList.contains('active')) {
+        zIsDragging = false;
+      }
+    });
 
     // --- 2. Selection & LocalStorage Sync ---
     function isProductSelected(prodId) {
@@ -806,6 +1110,7 @@
           code: prod.code || '',
           description: prod.description || '',
           imageUrl: getProductImage(prod),
+          thumbUrl: getThumbnailImage(prod),
           categoryId: prod.categoryId || STATE.activeCatId || '',
           categoryName: STATE.activeCatName || '',
           qty: 1
@@ -833,6 +1138,7 @@
           code: prod.code || '',
           description: prod.description || '',
           imageUrl: getProductImage(prod),
+          thumbUrl: getThumbnailImage(prod),
           categoryId: prod.categoryId || STATE.activeCatId || '',
           categoryName: STATE.activeCatName || '',
           qty: 1
@@ -963,6 +1269,7 @@
         }
 
         const renderedCatIds = new Set();
+        let catIndex = 0;
         snap.forEach(docSnap => {
           if (renderedCatIds.has(docSnap.id)) return;
           renderedCatIds.add(docSnap.id);
@@ -971,14 +1278,18 @@
 
           const cat = { id: docSnap.id, ...docSnap.data() };
           const resolvedCatImg = getProductImage(cat);
+          const resolvedCatThumb = getThumbnailImage(cat);
+          const isPriority = catIndex < 4;
+          catIndex++;
           const selectedInCat = STATE.selectedItems.filter(i => i.categoryId === cat.id).length;
 
           const card = document.createElement('div');
           card.className = 'cat-card';
           card.setAttribute('data-cat-id', cat.id);
           card.innerHTML = `
-            <div class="cat-img-wrap">
-              ${resolvedCatImg ? `<img src="${resolvedCatImg}" class="cat-img" onerror="this.style.display='none'">` : `<div class="cat-img" style="display:flex;align-items:center;justify-content:center;background:var(--skeleton-base);color:var(--text-sub);font-size:14px;font-weight:700;">No Image</div>`}
+            <div class="cat-img-wrap ${resolvedCatThumb ? 'img-shimmer-host' : ''}">
+              ${resolvedCatThumb ? `<img src="${resolvedCatThumb}" class="cat-img lazy-fade-img" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${isPriority ? 'high' : 'low'}" alt="${cat.name}">` : `<div class="cat-img" style="display:flex;align-items:center;justify-content:center;background:var(--skeleton-base);color:var(--text-sub);font-size:14px;font-weight:700;">No Image</div>`}
+              ${resolvedCatImg ? `<button type="button" class="btn-zoom-item" title="Zoom Cover"><svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg></button>` : ''}
               <span class="cat-selected-badge ${selectedInCat > 0 ? 'show' : ''}">${selectedInCat} selected</span>
             </div>
             <div class="cat-details">
@@ -986,6 +1297,18 @@
               ${cat.description ? `<div class="cat-meta">${cat.description}</div>` : ''}
             </div>
           `;
+
+          if (resolvedCatThumb) {
+            bindProgressiveImage(card.querySelector('.cat-img'), card.querySelector('.cat-img-wrap'));
+          }
+
+          const zoomBtn = card.querySelector('.btn-zoom-item');
+          if (zoomBtn) {
+            zoomBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openZoomViewer(resolvedCatImg);
+            });
+          }
 
           card.addEventListener('click', () => {
             if (navigator.vibrate) navigator.vibrate(10);
@@ -1045,11 +1368,15 @@
         if (snap.docs.length < 15) STATE.hasMoreProd = false;
         STATE.lastProdDoc = snap.docs[snap.docs.length - 1];
 
+        let prodIndex = 0;
         snap.forEach(docSnap => {
           if (ui.feed.querySelector(`[data-id="${docSnap.id}"]`)) return;
 
           const prod = { id: docSnap.id, ...docSnap.data() };
           const resolvedProdImg = getProductImage(prod);
+          const resolvedProdThumb = getThumbnailImage(prod);
+          const isPriority = isNew && prodIndex < 5;
+          prodIndex++;
           const selected = isProductSelected(prod.id);
           const priceDisplay = (Number(prod.price) === 0 || !prod.price) ? '' : `₹${Number(prod.price).toLocaleString('en-IN')}`;
 
@@ -1064,7 +1391,7 @@
               </div>
             </div>
             <div class="prod-img-wrap">
-              ${resolvedProdImg ? `<img class="prod-img" src="${resolvedProdImg}" onerror="this.style.display='none'"><span class="prod-img-zoom-hint">Zoom</span>` : `<div class="prod-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-sub);font-size:12px;font-weight:700;">No Img</div>`}
+              ${resolvedProdThumb ? `<div class="prod-img-box img-shimmer-host"><img class="prod-img lazy-fade-img" src="${resolvedProdThumb}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${isPriority ? 'high' : 'low'}" alt="${prod.name}"></div><span class="prod-img-zoom-hint">Zoom</span>` : `<div class="prod-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-sub);font-size:12px;font-weight:700;">No Img</div>`}
               ${prod.brand ? `<div class="prod-brand">${prod.brand}</div>` : ''}
             </div>
             <div class="prod-info">
@@ -1077,7 +1404,11 @@
             </div>
           `;
 
-          // Image Tap Handler: Opens Full-Screen Zoom with Mobile Back Button Support
+          if (resolvedProdThumb) {
+            bindProgressiveImage(card.querySelector('.prod-img'), card.querySelector('.prod-img-box'));
+          }
+
+          // Image Tap Handler: Opens Full-Screen Pinch-to-Zoom with Mobile Back Button Support
           const imgWrapEl = card.querySelector('.prod-img-wrap');
           imgWrapEl.addEventListener('touchstart', (e) => {
             e.stopPropagation();
@@ -1201,11 +1532,19 @@
       const imgWrap = document.getElementById('pd-img-wrap');
       const resolvedImg = getProductImage(prod);
       if (resolvedImg) {
+        imgWrap.classList.add('img-shimmer-host');
+        imgWrap.classList.remove('img-loaded');
+        imgEl.classList.add('lazy-fade-img');
+        imgEl.classList.remove('is-ready');
+        imgEl.decoding = 'async';
         imgEl.src = resolvedImg;
         imgEl.style.display = 'block';
+        bindProgressiveImage(imgEl, imgWrap);
+        preloadImageUrl(resolvedImg);
         imgWrap.onclick = () => openZoomViewer(resolvedImg);
       } else {
         imgEl.style.display = 'none';
+        imgWrap.classList.remove('img-shimmer-host');
         imgWrap.onclick = null;
       }
 
@@ -1234,13 +1573,16 @@
         approxTotal += price * qty;
 
         const priceFormatted = price > 0 ? `₹${(price * qty).toLocaleString('en-IN')} (₹${price.toLocaleString('en-IN')} each)` : 'Price N/A';
+        const thumbSrc = getThumbnailImage(item);
+        const fullSrc = getProductImage(item);
+        const isPriority = index < 5;
 
         const card = document.createElement('div');
         card.className = 'cart-item-card';
         card.innerHTML = `
           <div class="cart-img-wrap">
-            ${item.imageUrl ? `<img class="cart-img" src="${item.imageUrl}" onerror="this.style.display='none'">` : `<div class="cart-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text-sub);">No Img</div>`}
-            ${item.imageUrl ? `<span class="cart-zoom-Badge">Zoom</span>` : ''}
+            ${thumbSrc ? `<div class="cart-img-box img-shimmer-host"><img class="cart-img lazy-fade-img" src="${thumbSrc}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${isPriority ? 'high' : 'low'}" alt="${item.name}"></div>` : `<div class="cart-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text-sub);">No Img</div>`}
+            ${fullSrc ? `<span class="cart-zoom-Badge">Zoom</span>` : ''}
           </div>
           <div class="cart-item-info">
             ${item.brand ? `<div class="cart-item-brand">${item.brand}</div>` : ''}
@@ -1258,10 +1600,14 @@
           </div>
         `;
 
-        // Left image click -> Full Screen Zoom with Mobile Back Button
+        if (thumbSrc) {
+          bindProgressiveImage(card.querySelector('.cart-img'), card.querySelector('.cart-img-box'));
+        }
+
+        // Left image click -> Full Screen Pinch-to-Zoom with Mobile Back Button
         const imgWrap = card.querySelector('.cart-img-wrap');
-        if (item.imageUrl) {
-          imgWrap.addEventListener('click', () => openZoomViewer(item.imageUrl));
+        if (fullSrc) {
+          imgWrap.addEventListener('click', () => openZoomViewer(fullSrc));
         }
 
         // Qty Minus
@@ -1308,7 +1654,7 @@
       history.back();
     });
 
-    // --- 6. Template Selection & Live Preview (6 Distinct Layouts, Strictly No Prices) ---
+    // --- 6. Template Selection & Live Preview (6 Distinct Layouts, Strictly No Prices, With Product Code) ---
     function renderLiveTemplatePreview() {
       const tpl = TEMPLATES[STATE.selectedTemplate] || TEMPLATES.executive;
       ui.previewHeaderBox.style.background = tpl.headerBg;
@@ -1334,14 +1680,19 @@
 
       STATE.selectedItems.forEach((item, idx) => {
         const el = document.createElement('div');
+        const thumbSrc = getThumbnailImage(item);
+        const fullSrc = getProductImage(item);
+        const previewSrc = (tpl.layout === 'single-col-grid' || tpl.layout === 'big-grid' || tpl.layout === 'jumbo-hero') ? fullSrc : thumbSrc;
+        const loadAttr = `loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async"`;
 
         if (tpl.layout === 'big-grid') {
           el.className = 'preview-big-card';
           el.innerHTML = `
-            ${item.imageUrl ? `<img class="preview-big-img" src="${item.imageUrl}" onerror="this.style.display='none'">` : `<div class="preview-big-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-big-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-big-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
             <div class="preview-big-body">
               ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${item.brand}</div>` : ''}
               <div class="preview-prod-name">${item.name}</div>
+              ${item.code ? `<div class="preview-prod-code">CODE: ${item.code}</div>` : ''}
               ${item.description ? `<div class="preview-prod-desc">${item.description}</div>` : ''}
             </div>
             <div class="preview-big-qty" style="background:${tpl.accent};">NEEDED QTY: ${item.qty || 1}</div>
@@ -1349,31 +1700,34 @@
         } else if (tpl.layout === 'single-col-grid') {
           el.className = 'preview-big-card';
           el.innerHTML = `
-            ${item.imageUrl ? `<img class="preview-single-img" src="${item.imageUrl}" onerror="this.style.display='none'">` : `<div class="preview-single-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
-            <div class="preview-big-body">
-              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${item.brand}</div>` : ''}
-              <div class="preview-prod-name">${item.name}</div>
-              ${item.description ? `<div class="preview-prod-desc">${item.description}</div>` : ''}
+            ${previewSrc ? `<img class="preview-single-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-single-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            <div class="preview-big-body" style="padding:14px; gap:6px;">
+              ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent}; font-size:12px;">${item.brand}</div>` : ''}
+              <div class="preview-prod-name" style="font-size:17px;">${item.name}</div>
+              ${item.code ? `<div class="preview-prod-code" style="font-size:11px;">CODE: ${item.code}</div>` : ''}
+              ${item.description ? `<div class="preview-prod-desc" style="font-size:13px;">${item.description}</div>` : ''}
             </div>
-            <div class="preview-big-qty" style="background:${tpl.accent};">NEEDED QTY: ${item.qty || 1}</div>
+            <div class="preview-big-qty" style="background:${tpl.accent}; padding:11px; font-size:14px;">NEEDED QTY: ${item.qty || 1}</div>
           `;
         } else if (tpl.layout === 'dual-column') {
           el.className = 'preview-compact-card';
           el.innerHTML = `
-            ${item.imageUrl ? `<img class="preview-compact-img" src="${item.imageUrl}" onerror="this.style.display='none'">` : `<div class="preview-compact-img" style="display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#6b7280;">IMG</div>`}
+            ${previewSrc ? `<img class="preview-compact-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-compact-img" style="display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#6b7280;">IMG</div>`}
             <div class="preview-info">
               <div class="preview-prod-name" style="font-size:12px;">${item.name}</div>
               ${item.brand ? `<div class="preview-prod-brand" style="font-size:9px; color:${tpl.accent};">${item.brand}</div>` : ''}
+              ${item.code ? `<div class="preview-prod-code" style="font-size:9px; padding:1px 5px;">${item.code}</div>` : ''}
             </div>
             <div style="background:${tpl.headerBg}; color:#fff; font-weight:900; font-size:12px; padding:4px 8px; border-radius:6px;">x${item.qty || 1}</div>
           `;
         } else if (tpl.layout === 'jumbo-hero') {
           el.className = 'preview-jumbo-card';
           el.innerHTML = `
-            ${item.imageUrl ? `<img class="preview-jumbo-img" src="${item.imageUrl}" onerror="this.style.display='none'">` : `<div class="preview-jumbo-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#92400e;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-jumbo-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-jumbo-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#92400e;">NO IMG</div>`}
             <div class="preview-info">
               ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent}; font-size:12px;">${item.brand}</div>` : ''}
               <div class="preview-prod-name" style="font-size:16px;">${item.name}</div>
+              ${item.code ? `<div class="preview-prod-code">CODE: ${item.code}</div>` : ''}
               ${item.description ? `<div class="preview-prod-desc" style="font-size:13px;">${item.description}</div>` : ''}
               <div style="margin-top:6px; display:inline-block; background:${tpl.headerBg}; color:#fff; font-weight:900; font-size:12px; padding:5px 10px; border-radius:8px; width:max-content;">NEEDED QTY: ${item.qty || 1}</div>
             </div>
@@ -1382,9 +1736,10 @@
           el.className = 'preview-table-row';
           el.innerHTML = `
             <div style="font-weight:900; font-size:12px; color:#111827;">#${String(idx + 1).padStart(2, '0')}</div>
-            ${item.imageUrl ? `<img class="preview-img" style="width:46px;height:46px;" src="${item.imageUrl}" onerror="this.style.display='none'">` : `<div class="preview-img" style="width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;">IMG</div>`}
+            ${previewSrc ? `<img class="preview-img" style="width:46px;height:46px;" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-img" style="width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;">IMG</div>`}
             <div class="preview-info">
               <div class="preview-prod-name" style="font-size:13px;">${item.name}</div>
+              ${item.code ? `<div class="preview-prod-code" style="font-size:9px; padding:1px 5px;">CODE: ${item.code}</div>` : ''}
               <div class="preview-prod-desc" style="font-size:11px;">${item.brand ? `[${item.brand}] ` : ''}${item.description || ''}</div>
             </div>
             <div style="background:#111827; color:#fff; font-weight:900; font-size:13px; padding:6px 0; border-radius:6px; text-align:center;">${item.qty || 1}</div>
@@ -1394,10 +1749,11 @@
           el.className = 'preview-row';
           if (idx % 2 === 1) el.style.background = tpl.rowBgEven;
           el.innerHTML = `
-            ${item.imageUrl ? `<img class="preview-img" src="${item.imageUrl}" onerror="this.style.display='none'">` : `<div class="preview-img" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-img" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#6b7280;">NO IMG</div>`}
             <div class="preview-info">
               ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${item.brand}</div>` : ''}
               <div class="preview-prod-name">${item.name}</div>
+              ${item.code ? `<div class="preview-prod-code">CODE: ${item.code}</div>` : ''}
               ${item.description ? `<div class="preview-prod-desc">${item.description}</div>` : ''}
             </div>
             <div class="preview-qty-box" style="background:${tpl.badgeBg}; border-color:${tpl.borderColor};">
@@ -1408,8 +1764,8 @@
         }
 
         const previewImg = el.querySelector('img');
-        if (previewImg && item.imageUrl) {
-          previewImg.addEventListener('click', () => openZoomViewer(item.imageUrl));
+        if (previewImg && fullSrc) {
+          previewImg.addEventListener('click', () => openZoomViewer(fullSrc));
         }
 
         ui.previewListBody.appendChild(el);
@@ -1432,13 +1788,16 @@
       });
     });
 
-    // --- 7. RAM-Safe Chunked PDF Engine (6 Distinct Layouts, 15 Pages Max Per PDF) ---
+    // --- 7. RAM-Safe Chunked PDF Engine (6 Distinct Layouts, 15 Pages Max Per PDF, Cached Parallel Image Fetch) ---
     async function loadImageSafeForCanvas(url) {
       if (!url) return null;
-      return new Promise((resolve) => {
+      if (PDF_IMG_CACHE.has(url)) return PDF_IMG_CACHE.get(url);
+
+      const loadPromise = new Promise((resolve) => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
-        const timeout = setTimeout(() => resolve(null), 6000);
+        img.decoding = 'async';
+        const timeout = setTimeout(() => resolve(null), 6500);
         img.onload = () => {
           clearTimeout(timeout);
           resolve(img);
@@ -1449,6 +1808,10 @@
         };
         img.src = url;
       });
+
+      const resolved = await loadPromise;
+      if (resolved) PDF_IMG_CACHE.set(url, resolved);
+      return resolved;
     }
 
     function wrapCanvasText(ctx, text, maxWidth, maxLines) {
@@ -1492,9 +1855,19 @@
       ctx.strokeRect(x, y, size, size);
     }
 
+    function formatBrandAndCode(item) {
+      const parts = [];
+      if (item.brand) parts.push(String(item.brand).toUpperCase());
+      if (item.code) parts.push(`CODE: ${String(item.code).toUpperCase()}`);
+      return parts.join('  •  ');
+    }
+
     async function renderSinglePageToCanvas(canvas, ctx, pageItems, pageNumber, totalPages, tpl, startSerialIndex) {
       const W = canvas.width;   // 1240 px (A4 @ 150 DPI)
       const H = canvas.height;  // 1754 px
+
+      // Prefetch all images on this page concurrently for much faster multi-page rendering
+      await Promise.all(pageItems.map(item => loadImageSafeForCanvas(item.imageUrl)));
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
@@ -1539,15 +1912,15 @@
 
       // 2. Render Body According to Selected Template's Distinct Layout
       if (tpl.layout === 'big-grid') {
-        // TEMPLATE 2: 2x2 Big Image Grid (4 items/page, huge 430x430 images)
+        // TEMPLATE 2: 2x2 Big Image Grid (4 items/page, huge 410x410 images)
         const cardW = (contentW - 40) / 2;
-        const cardH = 690;
+        const cardH = 705;
         for (let i = 0; i < pageItems.length; i++) {
           const item = pageItems[i];
           const col = i % 2;
           const row = Math.floor(i / 2);
           const x = padX + col * (cardW + 40);
-          const y = 220 + row * (cardH + 35);
+          const y = 215 + row * (cardH + 30);
 
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(x, y, cardW, cardH);
@@ -1555,30 +1928,32 @@
           ctx.lineWidth = 3;
           ctx.strokeRect(x, y, cardW, cardH);
 
-          // Huge Square Product Image (430x430 centered in card)
-          const imgSize = 430;
+          // Huge Square Product Image (410x410 centered in card)
+          const imgSize = 410;
           const imgX = x + (cardW - imgSize) / 2;
-          const imgY = y + 22;
+          const imgY = y + 20;
           await drawImgOrPlaceholder(ctx, item.imageUrl, imgX, imgY, imgSize, tpl.borderColor);
 
-          // Centered Brand, Name, Description
+          // Centered Brand & Code, Name, Description
           ctx.textAlign = 'center';
-          let textY = imgY + imgSize + 38;
-          if (item.brand) {
+          let textY = imgY + imgSize + 36;
+          const metaLine = formatBrandAndCode(item);
+          if (metaLine) {
             ctx.fillStyle = tpl.accent;
-            ctx.font = '800 20px system-ui, sans-serif';
-            ctx.fillText(String(item.brand).toUpperCase(), x + cardW / 2, textY);
+            ctx.font = '800 18px system-ui, sans-serif';
+            const metaWrapped = wrapCanvasText(ctx, metaLine, cardW - 36, 1);
+            if (metaWrapped[0]) ctx.fillText(metaWrapped[0], x + cardW / 2, textY);
             textY += 32;
           }
           ctx.fillStyle = '#111827';
-          ctx.font = '800 26px system-ui, sans-serif';
+          ctx.font = '800 25px system-ui, sans-serif';
           const nameLines = wrapCanvasText(ctx, item.name || 'Product', cardW - 40, 1);
           if (nameLines[0]) ctx.fillText(nameLines[0], x + cardW / 2, textY);
           textY += 30;
 
           if (item.description) {
             ctx.fillStyle = '#4b5563';
-            ctx.font = '500 19px system-ui, sans-serif';
+            ctx.font = '500 18px system-ui, sans-serif';
             const descLines = wrapCanvasText(ctx, item.description, cardW - 40, 2);
             descLines.forEach(l => {
               ctx.fillText(l, x + cardW / 2, textY);
@@ -1587,18 +1962,18 @@
           }
 
           // Bottom Full-Width Needed Qty Bar
-          const barH = 68;
+          const barH = 66;
           ctx.fillStyle = tpl.accent;
           ctx.fillRect(x, y + cardH - barH, cardW, barH);
           ctx.fillStyle = '#ffffff';
           ctx.font = '900 26px system-ui, sans-serif';
-          ctx.fillText(`NEEDED QTY: ${item.qty || 1}`, x + cardW / 2, y + cardH - 24);
+          ctx.fillText(`NEEDED QTY: ${item.qty || 1}`, x + cardW / 2, y + cardH - 23);
           ctx.textAlign = 'left';
         }
       } else if (tpl.layout === 'single-col-grid') {
-        // TEMPLATE 3: Vertical Stack (4 items/page, 1 column)
-        let yCursor = 215;
-        const cardH = 345;
+        // TEMPLATE 3: Half-Page Big 2 (2 items/page, stacked up & down, massive 445x445 images)
+        let yCursor = 210;
+        const cardH = 725;
         const gapY = 30;
         
         for (let i = 0; i < pageItems.length; i++) {
@@ -1610,46 +1985,53 @@
           ctx.lineWidth = 3;
           ctx.strokeRect(padX, yCursor, contentW, cardH);
 
-          // Centered Square Image (170x170)
-          const imgSize = 170;
+          // Massive Centered Square Image (445x445 — Half-Page Showcase)
+          const imgSize = 445;
           const imgX = padX + (contentW - imgSize) / 2;
-          const imgY = yCursor + 16;
+          const imgY = yCursor + 20;
           await drawImgOrPlaceholder(ctx, item.imageUrl, imgX, imgY, imgSize, tpl.borderColor);
 
-          // Centered Details
+          // Centered Details: Brand, Product Code, Name & Description
           ctx.textAlign = 'center';
-          let textY = imgY + imgSize + 28;
+          let textY = imgY + imgSize + 36;
           
-          if (item.brand) {
+          const metaLine = formatBrandAndCode(item);
+          if (metaLine) {
             ctx.fillStyle = tpl.accent;
-            ctx.font = '800 18px system-ui, sans-serif';
-            ctx.fillText(String(item.brand).toUpperCase(), padX + contentW / 2, textY);
-            textY += 26;
+            ctx.font = '800 22px system-ui, sans-serif';
+            const metaWrapped = wrapCanvasText(ctx, metaLine, contentW - 60, 1);
+            if (metaWrapped[0]) ctx.fillText(metaWrapped[0], padX + contentW / 2, textY);
+            textY += 36;
+          } else {
+            textY += 6;
           }
           
           ctx.fillStyle = '#111827';
-          ctx.font = '800 24px system-ui, sans-serif';
+          ctx.font = '900 32px system-ui, sans-serif';
           const nameLines = wrapCanvasText(ctx, item.name || 'Product', contentW - 60, 1);
           if (nameLines[0]) ctx.fillText(nameLines[0], padX + contentW / 2, textY);
-          textY += 26;
+          textY += 34;
 
           if (item.description) {
             ctx.fillStyle = '#4b5563';
-            ctx.font = '500 18px system-ui, sans-serif';
-            const descLines = wrapCanvasText(ctx, item.description, contentW - 60, 1);
-            if (descLines[0]) ctx.fillText(descLines[0], padX + contentW / 2, textY);
+            ctx.font = '500 21px system-ui, sans-serif';
+            const descLines = wrapCanvasText(ctx, item.description, contentW - 80, 2);
+            descLines.forEach(line => {
+              ctx.fillText(line, padX + contentW / 2, textY);
+              textY += 27;
+            });
           }
 
-          // Full-Width Bottom Bar
-          const barH = 55;
+          // Full-Width Bottom Needed Qty Bar
+          const barH = 72;
           const barY = yCursor + cardH - barH;
           
           ctx.fillStyle = tpl.accent;
           ctx.fillRect(padX, barY, contentW, barH);
           
           ctx.fillStyle = '#ffffff';
-          ctx.font = '900 24px system-ui, sans-serif';
-          ctx.fillText(`NEEDED QTY: ${item.qty || 1}`, padX + contentW / 2, barY + 37);
+          ctx.font = '900 30px system-ui, sans-serif';
+          ctx.fillText(`NEEDED QTY: ${item.qty || 1}`, padX + contentW / 2, barY + 47);
           ctx.textAlign = 'left';
 
           yCursor += cardH + gapY;
@@ -1657,13 +2039,13 @@
       } else if (tpl.layout === 'dual-column') {
         // TEMPLATE 4: Wholesale 2-Column (12 items/page, 2x6 compact grid)
         const colW = (contentW - 28) / 2;
-        const rowH = 235;
+        const rowH = 238;
         for (let i = 0; i < pageItems.length; i++) {
           const item = pageItems[i];
           const col = i % 2;
           const row = Math.floor(i / 2);
           const x = padX + col * (colW + 28);
-          const y = 220 + row * rowH;
+          const y = 215 + row * rowH;
 
           ctx.fillStyle = row % 2 === 0 ? '#ffffff' : tpl.rowBgEven;
           ctx.fillRect(x, y, colW, rowH - 14);
@@ -1674,27 +2056,29 @@
           const imgSize = 145;
           await drawImgOrPlaceholder(ctx, item.imageUrl, x + 16, y + 18, imgSize, tpl.borderColor);
 
-          const textX = x + imgSize + 32;
-          const maxW = colW - imgSize - 50;
-          let textY = y + 42;
+          const textX = x + imgSize + 30;
+          const maxW = colW - imgSize - 46;
+          let textY = y + 36;
 
-          if (item.brand) {
+          const metaLine = formatBrandAndCode(item);
+          if (metaLine) {
             ctx.fillStyle = tpl.accent;
-            ctx.font = '800 17px system-ui, sans-serif';
-            ctx.fillText(String(item.brand).toUpperCase(), textX, textY);
-            textY += 26;
+            ctx.font = '800 15px system-ui, sans-serif';
+            const metaWrapped = wrapCanvasText(ctx, metaLine, maxW, 1);
+            if (metaWrapped[0]) ctx.fillText(metaWrapped[0], textX, textY);
+            textY += 24;
           }
           ctx.fillStyle = '#111827';
-          ctx.font = '800 22px system-ui, sans-serif';
+          ctx.font = '800 21px system-ui, sans-serif';
           const nameLines = wrapCanvasText(ctx, item.name || 'Product', maxW, 2);
           nameLines.forEach(l => {
             ctx.fillText(l, textX, textY);
-            textY += 26;
+            textY += 25;
           });
 
-          if (item.description) {
+          if (item.description && textY < y + rowH - 72) {
             ctx.fillStyle = '#4b5563';
-            ctx.font = '500 17px system-ui, sans-serif';
+            ctx.font = '500 16px system-ui, sans-serif';
             const descLines = wrapCanvasText(ctx, item.description, maxW, 1);
             if (descLines[0]) ctx.fillText(descLines[0], textX, textY);
           }
@@ -1710,8 +2094,8 @@
         }
       } else if (tpl.layout === 'jumbo-hero') {
         // TEMPLATE 5: Jumbo Hero Showcase (3 items/page, massive 390x390 images)
-        let yCursor = 225;
-        const cardH = 470;
+        let yCursor = 220;
+        const cardH = 475;
         for (let i = 0; i < pageItems.length; i++) {
           const item = pageItems[i];
           ctx.fillStyle = i % 2 === 0 ? '#ffffff' : tpl.rowBgEven;
@@ -1721,33 +2105,35 @@
           ctx.strokeRect(padX, yCursor, contentW, cardH - 22);
 
           const imgSize = 390;
-          await drawImgOrPlaceholder(ctx, item.imageUrl, padX + 28, yCursor + 28, imgSize, tpl.accent);
+          await drawImgOrPlaceholder(ctx, item.imageUrl, padX + 28, yCursor + 30, imgSize, tpl.accent);
 
-          const textX = padX + imgSize + 58;
-          const maxW = contentW - imgSize - 90;
-          let textY = yCursor + 72;
+          const textX = padX + imgSize + 56;
+          const maxW = contentW - imgSize - 86;
+          let textY = yCursor + 66;
 
-          if (item.brand) {
+          const metaLine = formatBrandAndCode(item);
+          if (metaLine) {
             ctx.fillStyle = tpl.accent;
-            ctx.font = '900 24px system-ui, sans-serif';
-            ctx.fillText(String(item.brand).toUpperCase(), textX, textY);
+            ctx.font = '900 22px system-ui, sans-serif';
+            const metaWrapped = wrapCanvasText(ctx, metaLine, maxW, 1);
+            if (metaWrapped[0]) ctx.fillText(metaWrapped[0], textX, textY);
             textY += 42;
           }
           ctx.fillStyle = '#111827';
-          ctx.font = '900 36px system-ui, sans-serif';
+          ctx.font = '900 35px system-ui, sans-serif';
           const nameLines = wrapCanvasText(ctx, item.name || 'Product', maxW, 2);
           nameLines.forEach(l => {
             ctx.fillText(l, textX, textY);
-            textY += 44;
+            textY += 42;
           });
 
           if (item.description) {
             ctx.fillStyle = '#4b5563';
-            ctx.font = '500 24px system-ui, sans-serif';
-            const descLines = wrapCanvasText(ctx, item.description, maxW, 3);
+            ctx.font = '500 23px system-ui, sans-serif';
+            const descLines = wrapCanvasText(ctx, item.description, maxW, 2);
             descLines.forEach(l => {
               ctx.fillText(l, textX, textY);
-              textY += 32;
+              textY += 30;
             });
           }
 
@@ -1755,7 +2141,7 @@
           const stampW = 300;
           const stampH = 85;
           const stampX = padX + contentW - stampW - 32;
-          const stampY = yCursor + cardH - stampH - 50;
+          const stampY = yCursor + cardH - stampH - 48;
           ctx.fillStyle = tpl.headerBg;
           ctx.fillRect(stampX, stampY, stampW, stampH);
           ctx.fillStyle = '#ffffff';
@@ -1776,7 +2162,7 @@
         ctx.font = '800 20px system-ui, sans-serif';
         ctx.fillText('S.NO', padX + 20, yCursor + 34);
         ctx.fillText('PHOTO', padX + 115, yCursor + 34);
-        ctx.fillText('PRODUCT & DESCRIPTION', padX + 260, yCursor + 34);
+        ctx.fillText('PRODUCT, CODE & DESCRIPTION', padX + 240, yCursor + 34);
         ctx.fillText('BRAND', padX + 770, yCursor + 34);
         ctx.textAlign = 'center';
         ctx.fillText('NEEDED QTY', padX + contentW - 100, yCursor + 34);
@@ -1802,18 +2188,27 @@
           // Thumbnail (106x106)
           await drawImgOrPlaceholder(ctx, item.imageUrl, padX + 105, yCursor + 16, 106, '#9ca3af');
 
-          // Product Name & Description
+          // Product Name, Product Code & Description
           ctx.fillStyle = '#111827';
-          ctx.font = '800 24px system-ui, sans-serif';
-          const nameLines = wrapCanvasText(ctx, item.name || 'Product', 480, 1);
-          if (nameLines[0]) ctx.fillText(nameLines[0], padX + 240, yCursor + 55);
+          ctx.font = '800 23px system-ui, sans-serif';
+          const nameLines = wrapCanvasText(ctx, item.name || 'Product', 500, 1);
+          if (nameLines[0]) ctx.fillText(nameLines[0], padX + 240, yCursor + 44);
+
+          let detailY = yCursor + 72;
+          if (item.code) {
+            ctx.fillStyle = '#374151';
+            ctx.font = '800 17px system-ui, sans-serif';
+            const codeLines = wrapCanvasText(ctx, `CODE: ${String(item.code).toUpperCase()}`, 500, 1);
+            if (codeLines[0]) ctx.fillText(codeLines[0], padX + 240, detailY);
+            detailY += 25;
+          }
 
           if (item.description) {
             ctx.fillStyle = '#4b5563';
-            ctx.font = '500 19px system-ui, sans-serif';
-            const descLines = wrapCanvasText(ctx, item.description, 480, 2);
+            ctx.font = '500 18px system-ui, sans-serif';
+            const descLines = wrapCanvasText(ctx, item.description, 500, item.code ? 1 : 2);
             descLines.forEach((l, dIdx) => {
-              ctx.fillText(l, padX + 240, yCursor + 88 + dIdx * 24);
+              ctx.fillText(l, padX + 240, detailY + dIdx * 24);
             });
           }
 
@@ -1836,8 +2231,8 @@
         }
       } else {
         // Default Layout 1: Royal Executive (Left List)
-        let yCursor = 225;
-        const rowHeight = 175;
+        let yCursor = 220;
+        const rowHeight = 178;
         for (let i = 0; i < pageItems.length; i++) {
           const item = pageItems[i];
           ctx.fillStyle = i % 2 === 0 ? '#ffffff' : tpl.rowBgEven;
@@ -1847,18 +2242,20 @@
           ctx.strokeRect(padX, yCursor, contentW, rowHeight - 10);
 
           const imgX = padX + 22;
-          const imgY = yCursor + 17;
+          const imgY = yCursor + 19;
           const imgSize = 130;
           await drawImgOrPlaceholder(ctx, item.imageUrl, imgX, imgY, imgSize, '#e5e7eb');
 
           const textX = imgX + imgSize + 28;
           const maxTextW = contentW - (imgSize + 240);
-          let textY = yCursor + 42;
+          let textY = yCursor + 40;
 
-          if (item.brand) {
+          const metaLine = formatBrandAndCode(item);
+          if (metaLine) {
             ctx.fillStyle = tpl.accent;
-            ctx.font = '800 19px system-ui, sans-serif';
-            ctx.fillText(String(item.brand).toUpperCase(), textX, textY);
+            ctx.font = '800 18px system-ui, sans-serif';
+            const metaWrapped = wrapCanvasText(ctx, metaLine, maxTextW, 1);
+            if (metaWrapped[0]) ctx.fillText(metaWrapped[0], textX, textY);
             textY += 32;
           } else {
             textY += 8;
@@ -1868,22 +2265,22 @@
           ctx.font = '800 26px system-ui, sans-serif';
           const nameLines = wrapCanvasText(ctx, item.name || 'Product', maxTextW, 1);
           if (nameLines[0]) ctx.fillText(nameLines[0], textX, textY);
-          textY += 34;
+          textY += 32;
 
           if (item.description) {
             ctx.fillStyle = '#4b5563';
-            ctx.font = '500 20px system-ui, sans-serif';
+            ctx.font = '500 19px system-ui, sans-serif';
             const descLines = wrapCanvasText(ctx, item.description, maxTextW, 2);
             descLines.forEach(line => {
               ctx.fillText(line, textX, textY);
-              textY += 26;
+              textY += 25;
             });
           }
 
           const qtyBoxW = 140;
           const qtyBoxH = 110;
           const qtyBoxX = padX + contentW - qtyBoxW - 24;
-          const qtyBoxY = yCursor + 27;
+          const qtyBoxY = yCursor + 29;
 
           ctx.fillStyle = tpl.badgeBg;
           ctx.fillRect(qtyBoxX, qtyBoxY, qtyBoxW, qtyBoxH);
@@ -2015,6 +2412,7 @@
       } finally {
         workCanvas.width = 1;
         workCanvas.height = 1;
+        PDF_IMG_CACHE.clear(); // Release cached image bitmaps to keep mobile RAM low
         setTimeout(() => {
           ui.progressOverlay.classList.remove('active');
           ui.barFill.style.width = '0%';
