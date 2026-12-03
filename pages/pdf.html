@@ -95,7 +95,7 @@
     .cat-card { background: var(--surface-color); border-radius: 18px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.03); width: 100%; min-width: 0; flex-shrink: 0; position: relative; }
     .cat-card:active { transform: scale(0.96); background: var(--bg-color); }
     .cat-img-wrap { width: 100%; aspect-ratio: 1 / 1; background: var(--bg-color); position: relative; border-bottom: 1px solid var(--border); overflow: hidden; flex-shrink: 0; }
-    .cat-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
     .cat-details { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; flex-shrink: 0; }
     .cat-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main); }
     .cat-meta { font-size: 12px; color: var(--text-sub); font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; word-break: break-word; }
@@ -107,10 +107,10 @@
     .btn-zoom-item:active { transform: scale(0.88); }
     .btn-zoom-item svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2.5; pointer-events: none; }
 
-    /* Progressive Per-Image Shimmer & Smooth Decode Fade-In */
+    /* Progressive Per-Image Shimmer (Always visible so images never get stuck invisible on mobile scroll) */
     .img-shimmer-host { background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
     .img-shimmer-host.img-loaded { background: var(--bg-color); animation: none; }
-    .lazy-fade-img { opacity: 0; transition: opacity 0.25s ease-out; will-change: opacity; }
+    .lazy-fade-img { opacity: 1; transition: opacity 0.2s ease-out; will-change: opacity; background: transparent; }
     .lazy-fade-img.is-ready { opacity: 1; }
 
     /* Product Cards with Long-Press Checkbox Support */
@@ -130,7 +130,7 @@
     .prod-img-wrap { width: 84px; display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; position: relative; cursor: zoom-in; }
     .prod-img-box { width: 84px; height: 84px; border-radius: 12px; position: relative; overflow: hidden; background: var(--bg-color); border: 1px solid var(--border); flex-shrink: 0; }
     .prod-img { width: 84px; height: 84px; border-radius: 12px; background: var(--bg-color); object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; display: block; }
-    .prod-img-box .prod-img { width: 100%; height: 100%; border: none; border-radius: 0; }
+    .prod-img-box .prod-img { width: 100%; height: 100%; border: none; border-radius: 0; background: transparent; }
     .prod-img-zoom-hint { position: absolute; top: 58px; right: 4px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 2px 5px; font-size: 9px; font-weight: 800; pointer-events: none; backdrop-filter: blur(2px); z-index: 2; }
     .prod-brand { font-size: 10px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px; width: 100%; }
     
@@ -210,7 +210,7 @@
     .cart-img-wrap { width: 88px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; cursor: zoom-in; position: relative; }
     .cart-img-box { width: 88px; height: 88px; border-radius: 12px; overflow: hidden; position: relative; background: var(--bg-color); border: 1px solid var(--border); }
     .cart-img { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; background: var(--bg-color); border: 1px solid var(--border); display: block; }
-    .cart-img-box .cart-img { width: 100%; height: 100%; border: none; border-radius: 0; }
+    .cart-img-box .cart-img { width: 100%; height: 100%; border: none; border-radius: 0; background: transparent; }
     .cart-zoom-Badge { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 3px 5px; font-size: 9px; font-weight: 700; pointer-events: none; z-index: 2; }
     
     .cart-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -293,7 +293,7 @@
     .fs-header-transparent .btn-icon { background: rgba(255,255,255,0.25); color: #fff; border: none; backdrop-filter: blur(4px); pointer-events: auto; }
     .detail-scroll-content { flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; position: relative; }
     .detail-img-wrap { width: 100%; height: 48vh; background: var(--bg-color); display: flex; align-items: center; justify-content: center; cursor: zoom-in; position: sticky; top: 0; z-index: 1; flex-shrink: 0; }
-    .detail-img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-img { width: 100%; height: 100%; object-fit: cover; background: transparent; }
     .detail-info-container { position: relative; z-index: 2; background: var(--surface-color); min-height: 55vh; border-radius: 24px 24px 0 0; margin-top: -24px; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
     .detail-pull-bar { width: 40px; height: 5px; background: var(--border); border-radius: 3px; margin: 12px auto 4px; }
     .detail-info { padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -749,7 +749,7 @@
       img.src = url;
     };
 
-    // Attaches per-image shimmer fade-in so loaded images appear smoothly without flash
+    // Clears per-image shimmer background as soon as each image finishes loading
     const bindProgressiveImage = (imgEl, hostEl) => {
       if (!imgEl || !hostEl) return;
       const markReady = () => {
@@ -766,6 +766,36 @@
         }, { once: true });
       }
     };
+
+    // Multi-Word Search Helpers (Zero new Firebase indexes required)
+    function getSearchTokens(rawQuery) {
+      return String(rawQuery || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length > 0);
+    }
+
+    function getPrimarySearchToken(tokens) {
+      if (!tokens || tokens.length === 0) return '';
+      return tokens.reduce((best, cur) => (cur.length > best.length ? cur : best), tokens[0]);
+    }
+
+    function matchesAllSearchTokens(item, tokens, fields) {
+      if (!tokens || tokens.length <= 1) return true;
+      const kwMap = item.searchKeywords || {};
+      const haystack = fields
+        .map(f => String(item[f] || ''))
+        .join(' ')
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, ' ');
+      const haystackWords = haystack.split(/\s+/).filter(Boolean);
+      return tokens.every(token =>
+        kwMap[token] === true ||
+        haystackWords.some(w => w.startsWith(token)) ||
+        haystack.includes(token)
+      );
+    }
 
     const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
 
@@ -1250,9 +1280,11 @@
       }
 
       try {
+        const searchTokens = getSearchTokens(STATE.searchQuery);
+        const primaryToken = getPrimarySearchToken(searchTokens);
         let q;
-        if (STATE.searchQuery) {
-          q = query(collection(db, "categories"), where(`searchKeywords.${STATE.searchQuery}`, "==", true), limit(30));
+        if (primaryToken) {
+          q = query(collection(db, "categories"), where(`searchKeywords.${primaryToken}`, "==", true), limit(searchTokens.length > 1 ? 60 : 30));
         } else {
           q = query(collection(db, "categories"), orderBy("name"), limit(30));
         }
@@ -1270,6 +1302,7 @@
 
         const renderedCatIds = new Set();
         let catIndex = 0;
+        let matchedCount = 0;
         snap.forEach(docSnap => {
           if (renderedCatIds.has(docSnap.id)) return;
           renderedCatIds.add(docSnap.id);
@@ -1277,6 +1310,9 @@
           if (ui.feed.querySelector(`[data-cat-id="${docSnap.id}"]`)) return;
 
           const cat = { id: docSnap.id, ...docSnap.data() };
+          if (!matchesAllSearchTokens(cat, searchTokens, ['name', 'description'])) return;
+          matchedCount++;
+
           const resolvedCatImg = getProductImage(cat);
           const resolvedCatThumb = getThumbnailImage(cat);
           const isPriority = catIndex < 4;
@@ -1288,7 +1324,7 @@
           card.setAttribute('data-cat-id', cat.id);
           card.innerHTML = `
             <div class="cat-img-wrap ${resolvedCatThumb ? 'img-shimmer-host' : ''}">
-              ${resolvedCatThumb ? `<img src="${resolvedCatThumb}" class="cat-img lazy-fade-img" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${isPriority ? 'high' : 'low'}" alt="${cat.name}">` : `<div class="cat-img" style="display:flex;align-items:center;justify-content:center;background:var(--skeleton-base);color:var(--text-sub);font-size:14px;font-weight:700;">No Image</div>`}
+              ${resolvedCatThumb ? `<img src="${resolvedCatThumb}" class="cat-img lazy-fade-img" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${cat.name}">` : `<div class="cat-img" style="display:flex;align-items:center;justify-content:center;background:var(--skeleton-base);color:var(--text-sub);font-size:14px;font-weight:700;">No Image</div>`}
               ${resolvedCatImg ? `<button type="button" class="btn-zoom-item" title="Zoom Cover"><svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg></button>` : ''}
               <span class="cat-selected-badge ${selectedInCat > 0 ? 'show' : ''}">${selectedInCat} selected</span>
             </div>
@@ -1317,6 +1353,11 @@
 
           ui.feed.appendChild(card);
         });
+
+        if (matchedCount === 0) {
+          ui.feed.className = 'feed-container';
+          ui.feed.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-sub);">No catalogs found.</div>`;
+        }
       } catch (err) {
         if (currentToken === STATE.catFetchToken) handleFirestoreError(err, ui.feed);
       } finally {
@@ -1343,15 +1384,18 @@
       }
 
       try {
+        const searchTokens = getSearchTokens(STATE.searchQuery);
+        const primaryToken = getPrimarySearchToken(searchTokens);
+        const fetchLimit = primaryToken && searchTokens.length > 1 ? 50 : 15;
         let q;
-        if (STATE.searchQuery) {
+        if (primaryToken) {
           q = isNew
-            ? query(collection(db, "products"), where("categoryId", "==", STATE.activeCatId), where(`searchKeywords.${STATE.searchQuery}`, "==", true), limit(15))
-            : query(collection(db, "products"), where("categoryId", "==", STATE.activeCatId), where(`searchKeywords.${STATE.searchQuery}`, "==", true), startAfter(STATE.lastProdDoc), limit(15));
+            ? query(collection(db, "products"), where("categoryId", "==", STATE.activeCatId), where(`searchKeywords.${primaryToken}`, "==", true), limit(fetchLimit))
+            : query(collection(db, "products"), where("categoryId", "==", STATE.activeCatId), where(`searchKeywords.${primaryToken}`, "==", true), startAfter(STATE.lastProdDoc), limit(fetchLimit));
         } else {
           q = isNew
-            ? query(collection(db, "products"), where("categoryId", "==", STATE.activeCatId), orderBy("name"), limit(15))
-            : query(collection(db, "products"), where("categoryId", "==", STATE.activeCatId), orderBy("name"), startAfter(STATE.lastProdDoc), limit(15));
+            ? query(collection(db, "products"), where("categoryId", "==", STATE.activeCatId), orderBy("name"), limit(fetchLimit))
+            : query(collection(db, "products"), where("categoryId", "==", STATE.activeCatId), orderBy("name"), startAfter(STATE.lastProdDoc), limit(fetchLimit));
         }
 
         const snap = await getDocs(q);
@@ -1365,14 +1409,18 @@
           return;
         }
 
-        if (snap.docs.length < 15) STATE.hasMoreProd = false;
+        if (snap.docs.length < fetchLimit) STATE.hasMoreProd = false;
         STATE.lastProdDoc = snap.docs[snap.docs.length - 1];
 
         let prodIndex = 0;
+        let matchedCount = 0;
         snap.forEach(docSnap => {
           if (ui.feed.querySelector(`[data-id="${docSnap.id}"]`)) return;
 
           const prod = { id: docSnap.id, ...docSnap.data() };
+          if (!matchesAllSearchTokens(prod, searchTokens, ['name', 'code', 'description', 'brand'])) return;
+          matchedCount++;
+
           const resolvedProdImg = getProductImage(prod);
           const resolvedProdThumb = getThumbnailImage(prod);
           const isPriority = isNew && prodIndex < 5;
@@ -1391,7 +1439,7 @@
               </div>
             </div>
             <div class="prod-img-wrap">
-              ${resolvedProdThumb ? `<div class="prod-img-box img-shimmer-host"><img class="prod-img lazy-fade-img" src="${resolvedProdThumb}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${isPriority ? 'high' : 'low'}" alt="${prod.name}"></div><span class="prod-img-zoom-hint">Zoom</span>` : `<div class="prod-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-sub);font-size:12px;font-weight:700;">No Img</div>`}
+              ${resolvedProdThumb ? `<div class="prod-img-box img-shimmer-host"><img class="prod-img lazy-fade-img" src="${resolvedProdThumb}" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${prod.name}"></div><span class="prod-img-zoom-hint">Zoom</span>` : `<div class="prod-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-sub);font-size:12px;font-weight:700;">No Img</div>`}
               ${prod.brand ? `<div class="prod-brand">${prod.brand}</div>` : ''}
             </div>
             <div class="prod-info">
@@ -1484,6 +1532,10 @@
           ui.feed.appendChild(card);
         });
 
+        if (isNew && matchedCount === 0) {
+          ui.feed.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-sub);">No products match "${STATE.searchQuery}".</div>`;
+        }
+
         syncVisibleCardsSelection();
       } catch (err) {
         if (currentToken === STATE.prodFetchToken) handleFirestoreError(err, ui.feed);
@@ -1504,7 +1556,7 @@
     let searchDebounce;
     ui.searchInput.addEventListener('input', (e) => {
       clearTimeout(searchDebounce);
-      STATE.searchQuery = e.target.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+      STATE.searchQuery = e.target.value.trim().toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
       searchDebounce = setTimeout(() => {
         if (STATE.view === 'categories') loadCategories(true);
         else loadProducts(true);
@@ -1581,7 +1633,7 @@
         card.className = 'cart-item-card';
         card.innerHTML = `
           <div class="cart-img-wrap">
-            ${thumbSrc ? `<div class="cart-img-box img-shimmer-host"><img class="cart-img lazy-fade-img" src="${thumbSrc}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${isPriority ? 'high' : 'low'}" alt="${item.name}"></div>` : `<div class="cart-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text-sub);">No Img</div>`}
+            ${thumbSrc ? `<div class="cart-img-box img-shimmer-host"><img class="cart-img lazy-fade-img" src="${thumbSrc}" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${item.name}"></div>` : `<div class="cart-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text-sub);">No Img</div>`}
             ${fullSrc ? `<span class="cart-zoom-Badge">Zoom</span>` : ''}
           </div>
           <div class="cart-item-info">
@@ -1683,7 +1735,7 @@
         const thumbSrc = getThumbnailImage(item);
         const fullSrc = getProductImage(item);
         const previewSrc = (tpl.layout === 'single-col-grid' || tpl.layout === 'big-grid' || tpl.layout === 'jumbo-hero') ? fullSrc : thumbSrc;
-        const loadAttr = `loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async"`;
+        const loadAttr = `loading="eager" decoding="async"`;
 
         if (tpl.layout === 'big-grid') {
           el.className = 'preview-big-card';
