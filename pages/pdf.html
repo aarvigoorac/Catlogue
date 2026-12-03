@@ -211,7 +211,7 @@
     .cart-img-box { width: 88px; height: 88px; border-radius: 12px; overflow: hidden; position: relative; background: var(--bg-color); border: 1px solid var(--border); }
     .cart-img { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; background: var(--bg-color); border: 1px solid var(--border); display: block; }
     .cart-img-box .cart-img { width: 100%; height: 100%; border: none; border-radius: 0; background: transparent; }
-    .cart-zoom-Badge { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 3px 5px; font-size: 9px; font-weight: 700; pointer-events: none; z-index: 2; }
+    .cart-zoom-badge { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.65); color: #fff; border-radius: 6px; padding: 3px 5px; font-size: 9px; font-weight: 700; pointer-events: none; z-index: 2; }
     
     .cart-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
     .cart-item-brand { font-size: 10px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -694,7 +694,8 @@
       isLoadingCat: false,
       isLoadingProd: false,
       catFetchToken: 0,
-      prodFetchToken: 0
+      prodFetchToken: 0,
+      ignoringPopStateCount: 0
     };
 
     if (STATE.selectedItems.length > 0) {
@@ -705,8 +706,11 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        const list = Array.isArray(parsed) ? parsed : [];
+        STATE.selectionMode = list.length > 0;
+        return list;
       } catch (e) {
+        STATE.selectionMode = false;
         return [];
       }
     }
@@ -871,7 +875,26 @@
       if (!hasDialogs) ui.dialogOverlay.classList.remove('active');
     }
 
+    function dismissModalProgrammatically(modalId) {
+      const idx = STATE.modalStack.lastIndexOf(modalId);
+      closeModalUI(modalId);
+      if (idx > -1) {
+        const stepsBack = STATE.modalStack.length - idx;
+        STATE.modalStack.splice(idx);
+        const hasDialogs = STATE.modalStack.some(id => document.getElementById(id)?.classList.contains('dialog-box'));
+        if (!hasDialogs) ui.dialogOverlay.classList.remove('active');
+        if (stepsBack > 0 && history.state && history.state.modal) {
+          STATE.ignoringPopStateCount += stepsBack;
+          history.go(-stepsBack);
+        }
+      }
+    }
+
     window.addEventListener('popstate', () => {
+      if (STATE.ignoringPopStateCount > 0) {
+        STATE.ignoringPopStateCount--;
+        return;
+      }
       if (STATE.modalStack.length > 0) {
         const top = STATE.modalStack.pop();
         closeModalUI(top);
@@ -1228,7 +1251,10 @@
     }
 
     // --- 3. Dual-State Browsing (Categories vs Products) ---
+    let searchDebounce;
+
     function switchView(targetView, catId = null, catName = null) {
+      clearTimeout(searchDebounce);
       STATE.view = targetView;
       STATE.searchQuery = '';
       ui.searchInput.value = '';
@@ -1372,15 +1398,10 @@
       STATE.isLoadingProd = true;
 
       if (isNew) {
-        ui.feed.className = STATE.selectionMode ? 'feed-container selection-mode' : 'feed-container';
-        ui.feed.innerHTML = Array(4).fill(SKELETONS.product).join('');
         STATE.lastProdDoc = null;
         STATE.hasMoreProd = true;
-      }
-
-      if (!STATE.hasMoreProd) {
-        STATE.isLoadingProd = false;
-        return;
+        ui.feed.className = STATE.selectionMode ? 'feed-container selection-mode' : 'feed-container';
+        ui.feed.innerHTML = Array(4).fill(SKELETONS.product).join('');
       }
 
       try {
@@ -1553,7 +1574,6 @@
       }
     });
 
-    let searchDebounce;
     ui.searchInput.addEventListener('input', (e) => {
       clearTimeout(searchDebounce);
       STATE.searchQuery = e.target.value.trim().toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1634,7 +1654,7 @@
         card.innerHTML = `
           <div class="cart-img-wrap">
             ${thumbSrc ? `<div class="cart-img-box img-shimmer-host"><img class="cart-img lazy-fade-img" src="${thumbSrc}" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${item.name}"></div>` : `<div class="cart-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text-sub);">No Img</div>`}
-            ${fullSrc ? `<span class="cart-zoom-Badge">Zoom</span>` : ''}
+            ${fullSrc ? `<span class="cart-zoom-badge">Zoom</span>` : ''}
           </div>
           <div class="cart-item-info">
             ${item.brand ? `<div class="cart-item-brand">${item.brand}</div>` : ''}
@@ -1696,14 +1716,15 @@
     });
 
     document.getElementById('btn-clear-all-selected').addEventListener('click', () => {
-      if (STATE.selectedItems.length === 0) return;
+      if (STATE.selectedItems.length === 0 && !document.getElementById('modal-selected-view').classList.contains('active')) return;
       if (navigator.vibrate) navigator.vibrate(15);
       STATE.selectedItems = [];
       STATE.selectionMode = false;
-      saveStoredItems();
+      localStorage.removeItem(STORAGE_KEY);
+      updateSelectionUI();
       renderSelectedCartView();
       syncVisibleCardsSelection();
-      history.back();
+      dismissModalProgrammatically('modal-selected-view');
     });
 
     // --- 6. Template Selection & Live Preview (6 Distinct Layouts, Strictly No Prices, With Product Code) ---
@@ -1740,7 +1761,7 @@
         if (tpl.layout === 'big-grid') {
           el.className = 'preview-big-card';
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-big-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-big-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-big-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-big-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
             <div class="preview-big-body">
               ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${item.brand}</div>` : ''}
               <div class="preview-prod-name">${item.name}</div>
@@ -1752,7 +1773,7 @@
         } else if (tpl.layout === 'single-col-grid') {
           el.className = 'preview-big-card';
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-single-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-single-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-single-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-single-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6b7280;">NO IMG</div>`}
             <div class="preview-big-body" style="padding:14px; gap:6px;">
               ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent}; font-size:12px;">${item.brand}</div>` : ''}
               <div class="preview-prod-name" style="font-size:17px;">${item.name}</div>
@@ -1764,7 +1785,7 @@
         } else if (tpl.layout === 'dual-column') {
           el.className = 'preview-compact-card';
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-compact-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-compact-img" style="display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#6b7280;">IMG</div>`}
+            ${previewSrc ? `<img class="preview-compact-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-compact-img" style="display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#6b7280;">IMG</div>`}
             <div class="preview-info">
               <div class="preview-prod-name" style="font-size:12px;">${item.name}</div>
               ${item.brand ? `<div class="preview-prod-brand" style="font-size:9px; color:${tpl.accent};">${item.brand}</div>` : ''}
@@ -1775,7 +1796,7 @@
         } else if (tpl.layout === 'jumbo-hero') {
           el.className = 'preview-jumbo-card';
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-jumbo-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-jumbo-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#92400e;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-jumbo-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-jumbo-img" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#92400e;">NO IMG</div>`}
             <div class="preview-info">
               ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent}; font-size:12px;">${item.brand}</div>` : ''}
               <div class="preview-prod-name" style="font-size:16px;">${item.name}</div>
@@ -1788,7 +1809,7 @@
           el.className = 'preview-table-row';
           el.innerHTML = `
             <div style="font-weight:900; font-size:12px; color:#111827;">#${String(idx + 1).padStart(2, '0')}</div>
-            ${previewSrc ? `<img class="preview-img" style="width:46px;height:46px;" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-img" style="width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;">IMG</div>`}
+            ${previewSrc ? `<img class="preview-img" style="width:46px;height:46px;" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-img" style="width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;">IMG</div>`}
             <div class="preview-info">
               <div class="preview-prod-name" style="font-size:13px;">${item.name}</div>
               ${item.code ? `<div class="preview-prod-code" style="font-size:9px; padding:1px 5px;">CODE: ${item.code}</div>` : ''}
@@ -1801,7 +1822,7 @@
           el.className = 'preview-row';
           if (idx % 2 === 1) el.style.background = tpl.rowBgEven;
           el.innerHTML = `
-            ${previewSrc ? `<img class="preview-img" src="${previewSrc}" ${loadAttr} onerror="this.style.display='none'">` : `<div class="preview-img" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#6b7280;">NO IMG</div>`}
+            ${previewSrc ? `<img class="preview-img" src="${previewSrc}" ${loadAttr}>` : `<div class="preview-img" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#6b7280;">NO IMG</div>`}
             <div class="preview-info">
               ${item.brand ? `<div class="preview-prod-brand" style="color:${tpl.accent};">${item.brand}</div>` : ''}
               <div class="preview-prod-name">${item.name}</div>
@@ -2366,10 +2387,14 @@
       syncVisibleCardsSelection();
       renderSelectedCartView();
 
-      // Close open template and cart modals cleanly
+      const modalSteps = STATE.modalStack.length;
       while (STATE.modalStack.length > 0) {
         const top = STATE.modalStack.pop();
         closeModalUI(top);
+      }
+      if (modalSteps > 0 && history.state && history.state.modal) {
+        STATE.ignoringPopStateCount += modalSteps;
+        history.go(-modalSteps);
       }
     }
 
