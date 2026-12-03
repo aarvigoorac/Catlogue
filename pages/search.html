@@ -75,13 +75,13 @@
     
     .prod-card-inner { display: flex; align-items: center; gap: 16px; padding: 12px 16px; pointer-events: auto; }
     .prod-img-box { width: 72px; height: 72px; border-radius: 12px; background: var(--bg-color); border: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; cursor: zoom-in; }
-    .prod-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prod-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
     .prod-img-placeholder { color: var(--text-sub); font-size: 11px; font-weight: 700; text-transform: uppercase; }
 
-    /* Progressive Per-Image Shimmer & Smooth Decode Fade-In */
+    /* Progressive Per-Image Shimmer (Always visible so images never get stuck invisible on mobile scroll) */
     .img-shimmer-host { background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
     .img-shimmer-host.img-loaded { background: var(--bg-color); animation: none; }
-    .lazy-fade-img { opacity: 0; transition: opacity 0.25s ease-out; will-change: opacity; }
+    .lazy-fade-img { opacity: 1; transition: opacity 0.2s ease-out; will-change: opacity; background: transparent; }
     .lazy-fade-img.is-ready { opacity: 1; }
 
     /* Quick Zoom Button for Picker Previews */
@@ -215,7 +215,7 @@
     .detail-scroll-content { flex: 1; overflow-y: auto; display: flex; flex-direction: column; position: relative; }
     
     .detail-img-wrap { width: 100%; height: 50vh; background: var(--bg-color); display: flex; align-items: center; justify-content: center; cursor: zoom-in; position: sticky; top: 0; z-index: 1; flex-shrink: 0; }
-    .detail-img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-img { width: 100%; height: 100%; object-fit: cover; background: transparent; }
     
     .detail-info-container { position: relative; z-index: 2; background: var(--surface-color); min-height: 55vh; border-radius: 24px 24px 0 0; margin-top: -24px; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
     .detail-pull-bar { width: 40px; height: 5px; background: var(--border); border-radius: 3px; margin: 12px auto 4px; }
@@ -553,7 +553,7 @@
       img.src = url;
     };
 
-    // Attaches per-image shimmer fade-in so loaded images appear smoothly without flash
+    // Clears per-image shimmer background as soon as each image finishes loading
     const bindProgressiveImage = (imgEl, hostEl) => {
       if (!imgEl || !hostEl) return;
       const markReady = () => {
@@ -746,7 +746,7 @@
       }
     }
 
-    // --- 3. Keyword Generator ---
+    // --- 3. Keyword Generator & Multi-Word Search Helpers ---
     function generateKeywordMap(...args) {
       const map = {};
       const combined = args.join(' ').toLowerCase().replace(/[^a-z0-9 ]/g, '');
@@ -759,6 +759,35 @@
         }
       });
       return map;
+    }
+
+    function getSearchTokens(rawQuery) {
+      return String(rawQuery || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length > 0);
+    }
+
+    function getPrimarySearchToken(tokens) {
+      if (!tokens || tokens.length === 0) return '';
+      return tokens.reduce((best, cur) => (cur.length > best.length ? cur : best), tokens[0]);
+    }
+
+    function matchesAllSearchTokens(item, tokens, fields) {
+      if (!tokens || tokens.length <= 1) return true;
+      const kwMap = item.searchKeywords || {};
+      const haystack = fields
+        .map(f => String(item[f] || ''))
+        .join(' ')
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, ' ');
+      const haystackWords = haystack.split(/\s+/).filter(Boolean);
+      return tokens.every(token =>
+        kwMap[token] === true ||
+        haystackWords.some(w => w.startsWith(token)) ||
+        haystack.includes(token)
+      );
     }
 
     // --- 4. Firestore Exception Handler ---
@@ -776,11 +805,14 @@
       }
     }
 
-    // --- 5. Fetch Products (Global Search with Duplicate Rendering Prevention) ---
+    // --- 5. Fetch Products (Global Multi-Word Search with Duplicate Rendering Prevention) ---
     async function executeSearch(isNew = true) {
       if (!isNew && (STATE.isLoadingSearch || !STATE.hasMoreProd || !STATE.lastProdDoc)) return;
       
-      if (isNew && STATE.searchQuery === '') {
+      const searchTokens = getSearchTokens(STATE.searchQuery);
+      const primaryToken = getPrimarySearchToken(searchTokens);
+
+      if (isNew && !primaryToken) {
          ui.feed.innerHTML = '';
          ui.feed.appendChild(ui.emptyState);
          ui.clearBtn.style.display = 'none';
@@ -798,9 +830,10 @@
       }
 
       try {
+        const fetchLimit = searchTokens.length > 1 ? 50 : 10;
         const q = isNew 
-            ? query(collection(db, "products"), where(`searchKeywords.${STATE.searchQuery}`, "==", true), limit(10))
-            : query(collection(db, "products"), where(`searchKeywords.${STATE.searchQuery}`, "==", true), startAfter(STATE.lastProdDoc), limit(10));
+            ? query(collection(db, "products"), where(`searchKeywords.${primaryToken}`, "==", true), limit(fetchLimit))
+            : query(collection(db, "products"), where(`searchKeywords.${primaryToken}`, "==", true), startAfter(STATE.lastProdDoc), limit(fetchLimit));
         
         const snap = await getDocs(q);
         
@@ -815,15 +848,18 @@
           return;
         }
 
-        if (snap.docs.length < 10) STATE.hasMoreProd = false;
+        if (snap.docs.length < fetchLimit) STATE.hasMoreProd = false;
         STATE.lastProdDoc = snap.docs[snap.docs.length - 1];
 
         let prodIndex = 0;
+        let matchedCount = 0;
         snap.forEach(docSnap => {
           // Strict DOM deduplication: never render two cards with the same Firestore document ID
           if (ui.feed.querySelector(`[data-prod-id="${docSnap.id}"]`)) return;
 
           const prod = { id: docSnap.id, ...docSnap.data() };
+          if (!matchesAllSearchTokens(prod, searchTokens, ['name', 'code', 'description', 'brand'])) return;
+          matchedCount++;
           
           const card = document.createElement('div');
           card.className = 'prod-card';
@@ -839,7 +875,7 @@
           card.innerHTML = `
             <div class="prod-card-inner">
               <div class="prod-img-box ${resolvedThumb ? 'img-shimmer-host' : ''}">
-                ${resolvedThumb ? `<img class="lazy-fade-img" src="${resolvedThumb}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${isPriority ? 'high' : 'low'}" alt="${prod.name}">` : `<div class="prod-img-placeholder">No Img</div>`}
+                ${resolvedThumb ? `<img class="lazy-fade-img" src="${resolvedThumb}" loading="eager" decoding="async" fetchpriority="${isPriority ? 'high' : 'auto'}" alt="${prod.name}">` : `<div class="prod-img-placeholder">No Img</div>`}
               </div>
               <div class="prod-info">
                 <div class="prod-name">${prod.name}</div>
@@ -877,6 +913,10 @@
           ui.feed.appendChild(card);
         });
 
+        if (isNew && matchedCount === 0) {
+          ui.feed.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-sub);">No products match "${STATE.searchQuery}".</div>`;
+        }
+
       } catch (err) {
         if (currentToken === STATE.searchFetchToken) handleFirestoreError(err, ui.feed);
       } finally {
@@ -896,7 +936,7 @@
     let searchDebounce;
     ui.searchInput.addEventListener('input', (e) => {
       clearTimeout(searchDebounce);
-      STATE.searchQuery = e.target.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+      STATE.searchQuery = e.target.value.trim().toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
       
       if(STATE.searchQuery === '') {
          // Clear immediately if input is empty
